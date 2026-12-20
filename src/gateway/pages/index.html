@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wechat-Agent 网关控制台</title>
+<style>
+  /* ==========================================================================
+     MATERIAL DESIGN 3 (MATERIAL YOU) ADAPTIVE DESIGN SYSTEM FOR WECHAT-AGENT
+     Specification: Material Design 3 (M3) by Google
+     ========================================================================== */
+
+  /* --------------------------------------------------------------------------
+     1. M3 COLOR TOKENS & SYSTEM VARIABLES (Light Theme Default)
+     -------------------------------------------------------------------------- */
+  :root,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    /* Primary Key Color & Containers (Expressive Ocean Blue) */
+    --md-sys-color-primary: #0061a4;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #d1e4ff;
+    --md-sys-color-on-primary-container: #001d36;
+    --md-sys-color-inverse-primary: #9ecaff;
+
+    /* Secondary Key Color & Containers */
+    --md-sys-color-secondary: #535f70;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #d7e3f7;
+    --md-sys-color-on-secondary-container: #101c2b;
+
+    /* Tertiary Key Color & Containers */
+    --md-sys-color-tertiary: #6b5778;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #f2daff;
+    --md-sys-color-on-tertiary-container: #251431;
+
+    /* Error Palette */
+    --md-sys-color-error: #ba1a1a;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #ffdad6;
+    --md-sys-color-on-error-container: #410002;
+
+    /* Success / Positive Accent */
+    --md-sys-color-success: #198754;
+    --md-sys-color-on-success: #ffffff;
+    --md-sys-color-success-container: #c4eed0;
+    --md-sys-color-on-success-container: #072718;
+
+    /* Warning / Alert Accent */
+    --md-sys-color-warning: #945d00;
+    --md-sys-color-on-warning: #ffffff;
+    --md-sys-color-warning-container: #ffdea7;
+    --md-sys-color-on-warning-container: #2f1b00;
+
+    /* Surface & Background Hierarchy (M3 Container Level System) */
+    --md-sys-color-background: #fdfcff;
+    --md-sys-color-on-background: #1a1c1e;
+    --md-sys-color-surface: #fdfcff;
+    --md-sys-color-on-surface: #1a1c1e;
+    --md-sys-color-surface-dim: #ded8e1;
+    --md-sys-color-surface-bright: #fdfcff;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f6f3f8;
+    --md-sys-color-surface-container: #f0edf2;
+    --md-sys-color-surface-container-high: #eae7ec;
+    --md-sys-color-surface-container-highest: #e4e1e6;
+
+    /* Surface Variant, Outlines & States */
+    --md-sys-color-surface-variant: #dfe2eb;
+    --md-sys-color-on-surface-variant: #43474e;
+    --md-sys-color-outline: #73777f;
+    --md-sys-color-outline-variant: #c3c7d0;
+    --md-sys-color-inverse-surface: #2f3033;
+    --md-sys-color-inverse-on-surface: #f1f0f4;
+    --md-sys-color-shadow: rgba(0, 0, 0, 0.12);
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.32);
+
+    /* State Layer Opacities */
+    --md-sys-state-hover-opacity: 0.08;
+    --md-sys-state-focus-opacity: 0.12;
+    --md-sys-state-pressed-opacity: 0.12;
+    --md-sys-state-dragged-opacity: 0.16;
+
+    /* Code / Console Dedicated Tone */
+    --md-sys-color-code-bg: #0f141c;
+    --md-sys-color-code-fg: #d2d7e0;
+    --md-sys-color-code-border: #1e2634;
+  }
+
+  /* --------------------------------------------------------------------------
+     DARK MODE M3 COLOR TOKENS (Auto media query + explicit override)
+     -------------------------------------------------------------------------- */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+
+      --md-sys-color-primary: #9ecaff;
+      --md-sys-color-on-primary: #003258;
+      --md-sys-color-primary-container: #00497d;
+      --md-sys-color-on-primary-container: #d1e4ff;
+      --md-sys-color-inverse-primary: #0061a4;
+
+      --md-sys-color-secondary: #bbc7db;
+      --md-sys-color-on-secondary: #253140;
+      --md-sys-color-secondary-container: #3b4858;
+      --md-sys-color-on-secondary-container: #d7e3f7;
+
+      --md-sys-color-tertiary: #d6bee4;
+      --md-sys-color-on-tertiary: #3b2948;
+      --md-sys-color-tertiary-container: #523f5f;
+      --md-sys-color-on-tertiary-container: #f2daff;
+
+      --md-sys-color-error: #ffb4ab;
+      --md-sys-color-on-error: #690005;
+      --md-sys-color-error-container: #93000a;
+      --md-sys-color-on-error-container: #ffdad6;
+
+      --md-sys-color-success: #7cd992;
+      --md-sys-color-on-success: #003919;
+      --md-sys-color-success-container: #005327;
+      --md-sys-color-on-success-container: #c4eed0;
+
+      --md-sys-color-warning: #ffba28;
+      --md-sys-color-on-warning: #482900;
+      --md-sys-color-warning-container: #683d00;
+      --md-sys-color-on-warning-container: #ffdea7;
+
+      /* M3 Dark Surface Palette */
+      --md-sys-color-background: #111318;
+      --md-sys-color-on-background: #e2e2e6;
+      --md-sys-color-surface: #111318;
+      --md-sys-color-on-surface: #e2e2e6;
+      --md-sys-color-surface-dim: #111318;
+      --md-sys-color-surface-bright: #37393e;
+      --md-sys-color-surface-container-lowest: #0c0e12;
+      --md-sys-color-surface-container-low: #191c20;
+      --md-sys-color-surface-container: #1e2025;
+      --md-sys-color-surface-container-high: #282a2f;
+      --md-sys-color-surface-container-highest: #33353a;
+
+      --md-sys-color-surface-variant: #43474e;
+      --md-sys-color-on-surface-variant: #c3c7d0;
+      --md-sys-color-outline: #8d9199;
+      --md-sys-color-outline-variant: #43474e;
+      --md-sys-color-inverse-surface: #e2e2e6;
+      --md-sys-color-inverse-on-surface: #2f3033;
+      --md-sys-color-shadow: rgba(0, 0, 0, 0.45);
+      --md-sys-color-scrim: rgba(0, 0, 0, 0.65);
+
+      --md-sys-color-code-bg: #090c10;
+      --md-sys-color-code-fg: #d2d7e0;
+      --md-sys-color-code-border: #1d222b;
+    }
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --md-sys-color-primary: #9ecaff;
+    --md-sys-color-on-primary: #003258;
+    --md-sys-color-primary-container: #00497d;
+    --md-sys-color-on-primary-container: #d1e4ff;
+    --md-sys-color-inverse-primary: #0061a4;
+
+    --md-sys-color-secondary: #bbc7db;
+    --md-sys-color-on-secondary: #253140;
+    --md-sys-color-secondary-container: #3b4858;
+    --md-sys-color-on-secondary-container: #d7e3f7;
+
+    --md-sys-color-tertiary: #d6bee4;
+    --md-sys-color-on-tertiary: #3b2948;
+    --md-sys-color-tertiary-container: #523f5f;
+    --md-sys-color-on-tertiary-container: #f2daff;
+
+    --md-sys-color-error: #ffb4ab;
+    --md-sys-color-on-error: #690005;
+    --md-sys-color-error-container: #93000a;
+    --md-sys-color-on-error-container: #ffdad6;
+
+    --md-sys-color-success: #7cd992;
+    --md-sys-color-on-success: #003919;
+    --md-sys-color-success-container: #005327;
+    --md-sys-color-on-success-container: #c4eed0;
+
+    --md-sys-color-warning: #ffba28;
+    --md-sys-color-on-warning: #482900;
+    --md-sys-color-warning-container: #683d00;
+    --md-sys-color-on-warning-container: #ffdea7;
+
+    --md-sys-color-background: #111318;
+    --md-sys-color-on-background: #e2e2e6;
+    --md-sys-color-surface: #111318;
+    --md-sys-color-on-surface: #e2e2e6;
+    --md-sys-color-surface-dim: #111318;
+    --md-sys-color-surface-bright: #37393e;
+    --md-sys-color-surface-container-lowest: #0c0e12;
+    --md-sys-color-surface-container-low: #191c20;
+    --md-sys-color-surface-container: #1e2025;
+    --md-sys-color-surface-container-high: #282a2f;
+    --md-sys-color-surface-container-highest: #33353a;
+
+    --md-sys-color-surface-variant: #43474e;
+    --md-sys-color-on-surface-variant: #c3c7d0;
+    --md-sys-color-outline: #8d9199;
+    --md-sys-color-outline-variant: #43474e;
+    --md-sys-color-inverse-surface: #e2e2e6;
+    --md-sys-color-inverse-on-surface: #2f3033;
+    --md-sys-color-shadow: rgba(0, 0, 0, 0.45);
+    --md-sys-color-scrim: rgba(0, 0, 0, 0.65);
+
+    --md-sys-color-code-bg: #090c10;
+    --md-sys-color-code-fg: #d2d7e0;
+    --md-sys-color-code-border: #1d222b;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. M3 SHAPES, TYPOGRAPHY, ELEVATION & MOTION SYSTEM
+     -------------------------------------------------------------------------- */
+  :root {
+    /* M3 Shape Corners */
+    --md-sys-shape-corner-none: 0px;
+    --md-sys-shape-corner-extra-small: 4px;
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+    --md-sys-shape-corner-full: 9999px;
+
+    /* Legacy Shape Mapping */
+    --r-xs: var(--md-sys-shape-corner-extra-small);
+    --r-sm: var(--md-sys-shape-corner-small);
+    --r-md: var(--md-sys-shape-corner-medium);
+    --r-lg: var(--md-sys-shape-corner-large);
+    --r-pill: var(--md-sys-shape-corner-full);
+
+    /* M3 Elevation Shadow Tokens */
+    --md-sys-elevation-0: none;
+    --md-sys-elevation-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.12);
+    --md-sys-elevation-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.08), 0px 1px 2px 0px rgba(0, 0, 0, 0.12);
+    --md-sys-elevation-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.08), 0px 1px 3px 0px rgba(0, 0, 0, 0.14);
+    --md-sys-elevation-4: 0px 6px 10px 4px rgba(0, 0, 0, 0.10), 0px 2px 3px 0px rgba(0, 0, 0, 0.14);
+    --md-sys-elevation-5: 0px 8px 14px 6px rgba(0, 0, 0, 0.12), 0px 4px 4px 0px rgba(0, 0, 0, 0.16);
+
+    /* M3 Easing & Durations */
+    --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --md-sys-motion-duration-short: 150ms;
+    --md-sys-motion-duration-medium: 250ms;
+    --md-sys-motion-duration-long: 400ms;
+
+    /* Legacy Color Aliases (Full backwards compatibility for console) */
+    --primary: var(--md-sys-color-primary);
+    --ink: var(--md-sys-color-on-surface);
+    --ink-soft: var(--md-sys-color-on-surface-variant);
+    --canvas: var(--md-sys-color-background);
+    --stone: var(--md-sys-color-surface-container);
+    --pale-green: var(--md-sys-color-success-container);
+    --pale-blue: var(--md-sys-color-primary-container);
+    --hairline: var(--md-sys-color-outline-variant);
+    --border-light: var(--md-sys-color-outline-variant);
+    --card-border: var(--md-sys-color-outline-variant);
+    --muted: var(--md-sys-color-outline);
+    --slate: var(--md-sys-color-outline);
+    --body-muted: var(--md-sys-color-on-surface-variant);
+    --action-blue: var(--md-sys-color-primary);
+    --focus-blue: var(--md-sys-color-primary);
+    --coral: var(--md-sys-color-error);
+    --coral-soft: var(--md-sys-color-error-container);
+    --deep-green: var(--md-sys-color-success);
+    --form-focus: var(--md-sys-color-primary);
+    --error: var(--md-sys-color-error);
+    --bg-panel: var(--md-sys-color-surface-container-low);
+    --bg-elev: var(--md-sys-color-surface-container);
+    --bg-sidebar: var(--md-sys-color-surface-container-low);
+    --card: var(--md-sys-color-surface-container-low);
+    --pale-yellow: var(--md-sys-color-warning-container);
+  }
+
+  /* --------------------------------------------------------------------------
+     3. BASE RESET & M3 SCROLLBAR
+     -------------------------------------------------------------------------- */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.25px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard),
+                color var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  }
+
+  /* M3 Tactile Scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--md-sys-color-outline-variant);
+    border: 2px solid transparent;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-clip: padding-box;
+    transition: background var(--md-sys-motion-duration-short);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--md-sys-color-outline);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. M3 APPLICATION LAYOUT & NAVIGATION RAIL / DRAWER
+     -------------------------------------------------------------------------- */
+  .app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: var(--md-sys-color-background);
+  }
+
+  /* Navigation Drawer / Rail */
+  .sidebar {
+    width: 256px;
+    min-width: 256px;
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+    overflow-y: auto;
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+    user-select: none;
+    z-index: 20;
+    transition: width var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  }
+
+  .brand {
+    padding: 8px 12px 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .brand .logo {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.15px;
+    color: var(--md-sys-color-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand .sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--md-sys-color-outline);
+    margin-top: 4px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  /* M3 Navigation Item with Active Pill Indicator */
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    border-radius: var(--md-sys-shape-corner-full);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    outline: none;
+    isolation: isolate;
+    transition: color var(--md-sys-motion-duration-short),
+                background-color var(--md-sys-motion-duration-short);
+  }
+
+  .nav-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-on-surface);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--md-sys-motion-duration-short);
+  }
+
+  .nav-item:hover::before {
+    opacity: var(--md-sys-state-hover-opacity);
+  }
+
+  .nav-item:focus-visible {
+    box-shadow: 0 0 0 2px var(--md-sys-color-primary);
+  }
+
+  .nav-item.active {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-weight: 600;
+  }
+
+  .nav-item.active::before {
+    background-color: var(--md-sys-color-on-secondary-container);
+    opacity: 0;
+  }
+
+  .nav-item.active:hover::before {
+    opacity: var(--md-sys-state-hover-opacity);
+  }
+
+  .nav-item .ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    color: inherit;
+    flex-shrink: 0;
+  }
+
+  /* M3 Collapsible Sub Navigation */
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    margin-top: 12px;
+    color: var(--md-sys-color-outline);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: var(--md-sys-shape-corner-small);
+    transition: color var(--md-sys-motion-duration-short);
+  }
+
+  .nav-group:hover {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .nav-group .ico {
+    width: 18px;
+    font-size: 12px;
+  }
+
+  .grp-arrow {
+    margin-left: auto;
+    font-size: 10px;
+    transition: transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-easing-standard);
+  }
+
+  .nav-group.open .grp-arrow {
+    transform: rotate(180deg);
+  }
+
+  .nav-sub {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 12px;
+  }
+
+  .nav-sub.open {
+    display: flex;
+  }
+
+  .nav-sub .nav-item {
+    padding-left: 20px;
+    font-size: 13.5px;
+  }
+
+  .nav-foot {
+    padding: 12px 14px 4px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    font-size: 11.5px;
+    color: var(--md-sys-color-outline);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* --------------------------------------------------------------------------
+     5. M3 TOP APP BAR & HEADER ACTIONS
+     -------------------------------------------------------------------------- */
+  .main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--md-sys-color-background);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    min-height: 60px;
+    background-color: var(--md-sys-color-surface-container);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    z-index: 10;
+    transition: background-color var(--md-sys-motion-duration-medium);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .topbar h1 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.15px;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .topbar .page,
+  .topbar .sub {
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 400;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .top-agent-state {
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+  }
+
+  .top-agent-model {
+    font-size: 11.5px;
+    color: var(--md-sys-color-outline);
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    background: var(--md-sys-color-surface-container-high);
+    padding: 2px 8px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+  }
+
+  .content {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--md-sys-color-background);
+  }
+
+  .pane {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    padding: 18px 22px;
+    display: none;
+  }
+
+  .pane.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* --------------------------------------------------------------------------
+     6. M3 TABS & SUB-PAGE NAVIGATION
+     -------------------------------------------------------------------------- */
+  .subtab {
+    display: flex;
+    gap: 8px;
+    padding: 0 4px 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .subtab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    border-radius: var(--md-sys-shape-corner-small);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    font-family: inherit;
+    outline: none;
+    transition: all var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-standard);
+  }
+
+  .subtab-btn:hover {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    border-color: var(--md-sys-color-outline);
+  }
+
+  .subtab-btn.active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    border-color: var(--md-sys-color-primary);
+    font-weight: 600;
+    box-shadow: var(--md-sys-elevation-1);
+  }
+
+  .subtab-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--md-sys-color-primary);
+  }
+
+  .subtab-body {
+    padding: 4px 0;
+    min-height: 0;
+  }
+
+  .pane > .subtab-body {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .pane > .subtab-body.open {
+    display: flex;
+  }
+
+  /* --------------------------------------------------------------------------
+     7. M3 CARDS & ELEVATED CONTAINERS
+     -------------------------------------------------------------------------- */
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .grid2 .span2 {
+    grid-column: 1 / -1;
+  }
+
+  #pane-live .grid2 {
+    gap: 12px;
+  }
+
+  #pane-live .card {
+    margin: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .grid2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Elevated / Outlined Card Standard */
+  .card {
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    box-shadow: var(--md-sys-elevation-1);
+    transition: border-color var(--md-sys-motion-duration-short),
+                box-shadow var(--md-sys-motion-duration-short),
+                transform var(--md-sys-motion-duration-short);
+  }
+
+  .card:hover {
+    border-color: var(--md-sys-color-outline);
+    box-shadow: var(--md-sys-elevation-2);
+  }
+
+  .card > h2 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .card h3 {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+    margin: 0 0 8px;
+  }
+
+  .card .scroll {
+    overflow-y: auto;
+    min-height: 120px;
+    flex: 1;
+  }
+
+  .card .scroll.tall {
+    max-height: 48vh;
+  }
+
+  .card .scroll.mid {
+    max-height: 34vh;
+  }
+
+  /* --------------------------------------------------------------------------
+     8. M3 BUTTONS (Filled, Tonal, Outlined, Danger, FAB)
+     -------------------------------------------------------------------------- */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 22px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    border-radius: var(--md-sys-shape-corner-full);
+    border: none;
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    cursor: pointer;
+    box-shadow: var(--md-sys-elevation-1);
+    outline: none;
+    isolation: isolate;
+    transition: background-color var(--md-sys-motion-duration-short),
+                box-shadow var(--md-sys-motion-duration-short),
+                opacity var(--md-sys-motion-duration-short),
+                transform var(--md-sys-motion-duration-short);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .btn:hover {
+    box-shadow: var(--md-sys-elevation-2);
+    opacity: 0.94;
+  }
+
+  .btn:active {
+    box-shadow: var(--md-sys-elevation-1);
+    transform: scale(0.98);
+  }
+
+  .btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--md-sys-color-background),
+                0 0 0 4px var(--md-sys-color-primary);
+  }
+
+  /* M3 Tonal / Ghost Button */
+  .btn.ghost {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    box-shadow: none;
+    border: 1px solid transparent;
+  }
+
+  .btn.ghost:hover {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+    opacity: 1;
+  }
+
+  /* M3 Danger / Error Button */
+  .btn.danger {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+    border: 1px solid var(--md-sys-color-error);
+    box-shadow: none;
+  }
+
+  .btn.danger:hover {
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+    opacity: 1;
+  }
+
+  /* M3 Compact Size */
+  .btn.sm {
+    height: 30px;
+    padding: 0 14px;
+    font-size: 12px;
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+
+  .btn-primary {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  /* --------------------------------------------------------------------------
+     9. M3 TEXT FIELDS, SELECTS & FORM CONTROLS
+     -------------------------------------------------------------------------- */
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  select,
+  textarea,
+  .ipt,
+  .sel {
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-small);
+    padding: 8px 12px;
+    outline: none;
+    line-height: 1.5;
+    transition: border-color var(--md-sys-motion-duration-short),
+                background-color var(--md-sys-motion-duration-short),
+                box-shadow var(--md-sys-motion-duration-short);
+    width: 100%;
+  }
+
+  input[type="text"]:hover,
+  input[type="number"]:hover,
+  select:hover,
+  textarea:hover,
+  .ipt:hover {
+    border-color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  select:focus,
+  textarea:focus,
+  .ipt:focus,
+  .sel:focus {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    box-shadow: 0 0 0 2px var(--md-sys-color-primary-container);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--md-sys-color-outline);
+  }
+
+  /* M3 Custom Adaptive Select Arrow */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2373777f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--md-sys-color-primary);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field > label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+    letter-spacing: 0.3px;
+  }
+
+  .field-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .form-row > label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface-variant);
+    min-width: 80px;
+  }
+
+  .form-row .ipt {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .form-row input[type=number] {
+    max-width: 140px;
+  }
+
+  .aside-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 580px;
+  }
+
+  .aside-result {
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 10px;
+  }
+
+  .aside-result.ok {
+    color: var(--md-sys-color-success);
+  }
+
+  .aside-result.err {
+    color: var(--md-sys-color-error);
+  }
+
+  /* --------------------------------------------------------------------------
+     10. M3 CHIPS & BADGES SYSTEM
+     -------------------------------------------------------------------------- */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: var(--md-sys-shape-corner-full);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1.25;
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .badge.running,
+  .badge.green {
+    background-color: var(--md-sys-color-success-container);
+    color: var(--md-sys-color-on-success-container);
+    border-color: transparent;
+  }
+
+  .badge.stopped {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-outline);
+    border-color: var(--md-sys-color-outline-variant);
+  }
+
+  .badge.crashed,
+  .badge.red,
+  .badge.coral {
+    background-color: var(--md-sys-color-error-container);
+    color: var(--md-sys-color-on-error-container);
+    border-color: transparent;
+  }
+
+  .badge.blue {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    border-color: transparent;
+  }
+
+  .badge.orange {
+    background-color: var(--md-sys-color-warning-container);
+    color: var(--md-sys-color-on-warning-container);
+    border-color: transparent;
+  }
+
+  .badge.dark {
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    border-color: transparent;
+  }
+
+  /* Stat Chips & Rows */
+  .stat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-full);
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .chip-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Agent Pulse Status Lights */
+  .agent-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    background-color: var(--md-sys-color-outline);
+    transition: background-color var(--md-sys-motion-duration-short);
+  }
+
+  .agent-dot.running {
+    background-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    animation: m3-pulse 2s infinite ease-in-out;
+  }
+
+  .agent-dot.stopped {
+    background-color: var(--md-sys-color-outline);
+    box-shadow: none;
+  }
+
+  .agent-dot.crashed {
+    background-color: var(--md-sys-color-error);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+  }
+
+  @keyframes m3-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.8; }
+  }
+
+  .agent-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .agent-line b {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+  }
+
+  /* --------------------------------------------------------------------------
+     11. M3 DATA TABLES & LISTS
+     -------------------------------------------------------------------------- */
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+  }
+
+  th {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 700;
+    text-align: left;
+    padding: 12px 14px;
+    background-color: var(--md-sys-color-surface-container-high);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  td {
+    padding: 11px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    vertical-align: middle;
+    color: var(--md-sys-color-on-surface);
+    transition: background-color var(--md-sys-motion-duration-short);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover td {
+    background-color: rgba(0, 97, 164, 0.05);
+  }
+
+  tr.action td {
+    background-color: rgba(186, 26, 26, 0.06);
+  }
+
+  tr.unread td {
+    color: var(--md-sys-color-error);
+    font-weight: 600;
+  }
+
+  /* --------------------------------------------------------------------------
+     12. M3 CODE EDITOR, LOG VIEWER & TERMINAL CONTAINERS
+     -------------------------------------------------------------------------- */
+  pre {
+    margin: 0;
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .log-pre {
+    background-color: var(--md-sys-color-code-bg);
+    color: var(--md-sys-color-code-fg);
+    border: 1px solid var(--md-sys-color-code-border);
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 16px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .ev {
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 12px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .ev .ts {
+    color: var(--md-sys-color-outline);
+    margin-right: 10px;
+  }
+
+  .ev .etype {
+    display: inline-block;
+    min-width: 120px;
+    color: var(--md-sys-color-primary);
+    font-weight: 600;
+  }
+
+  .ev details summary {
+    cursor: pointer;
+    list-style: none;
+    outline: none;
+  }
+
+  .ev details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ev details summary .etype::before {
+    content: "▸ ";
+    color: var(--md-sys-color-outline);
+  }
+
+  .ev details[open] summary .etype::before {
+    content: "▾ ";
+    color: var(--md-sys-color-primary);
+  }
+
+  .ev pre,
+  .raw-pre,
+  .detail-pre,
+  details.think-box .think-body {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    padding: 12px;
+    margin-top: 6px;
+  }
+
+  /* Think Box Foldable */
+  details.think-box {
+    margin: 8px 0 0;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    overflow: hidden;
+  }
+
+  details.think-box summary {
+    cursor: pointer;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 600;
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+
+  details.think-box .think-body {
+    border: none;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 0;
+    margin-top: 0;
+    max-height: 320px;
+    overflow-y: auto;
+  }
+
+  /* Editor View (Prompts / Personas) */
+  .editor-wrap {
+    display: flex;
+    gap: 16px;
+    height: 100%;
+  }
+
+  .filelist {
+    width: 300px;
+    min-width: 300px;
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .filelist .f {
+    padding: 9px 12px;
+    cursor: pointer;
+    border-radius: var(--md-sys-shape-corner-small);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    transition: background-color var(--md-sys-motion-duration-short);
+  }
+
+  .filelist .f:hover {
+    background-color: var(--md-sys-color-surface-container-high);
+  }
+
+  .filelist .f.active {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 600;
+  }
+
+  .filelist .tag {
+    font-size: 10px;
+    font-weight: 600;
+    border-radius: var(--md-sys-shape-corner-full);
+    padding: 2px 8px;
+    text-transform: uppercase;
+  }
+
+  .tag.system { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+  .tag.user { background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+  .tag.persona { background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+  .tag.order { background-color: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); }
+
+  .editor {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+  }
+
+  .editor .bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    background-color: var(--md-sys-color-surface-container);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .editor .bar #cur {
+    font-size: 12.5px;
+    color: var(--md-sys-color-on-surface-variant);
+    flex: 1;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .editor textarea {
+    flex: 1;
+    border: none;
+    border-radius: 0;
+    resize: none;
+    font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.6;
+    padding: 16px 20px;
+    background-color: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .editor textarea:focus {
+    box-shadow: none;
+    border: none;
+  }
+
+  /* --------------------------------------------------------------------------
+     13. M3 SPLIT LAYOUT & SWIMLANES (Live Monitoring)
+     -------------------------------------------------------------------------- */
+  .split {
+    display: flex;
+    gap: 16px;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .split .col-list {
+    width: 320px;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .split .col-detail {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .split .scroll {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  /* Proxy Timeline Swimlane */
+  .grid-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    padding: 8px 4px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .lane {
+    display: flex;
+    align-items: stretch;
+    min-height: 32px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .lane-head {
+    width: 104px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface-variant);
+    border-right: 1px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-high);
+    border-radius: var(--md-sys-shape-corner-small) 0 0 var(--md-sys-shape-corner-small);
+  }
+
+  .lane-icon {
+    font-size: 11px;
+    opacity: 0.8;
+  }
+
+  .lane-count {
+    margin-left: auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--md-sys-shape-corner-full);
+    padding: 0 6px;
+  }
+
+  .lane-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    overflow-x: auto;
+    min-width: 0;
+  }
+
+  .lane-gap {
+    flex-shrink: 0;
+    background: rgba(140, 140, 155, 0.12);
+    height: 22px;
+    border-radius: 3px;
+  }
+
+  .flow-dot {
+    height: 22px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform var(--md-sys-motion-duration-short),
+                box-shadow var(--md-sys-motion-duration-short);
+    opacity: 0.9;
+  }
+
+  .flow-dot:hover {
+    transform: scale(1.3);
+    opacity: 1;
+    z-index: 5;
+  }
+
+  .flow-dot.active {
+    box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-primary);
+    opacity: 1;
+    transform: scale(1.25);
+    z-index: 6;
+  }
+
+  .lane-ts {
+    min-height: 24px;
+    background: transparent;
+    border: none;
+  }
+
+  .lane-ts .lane-head {
+    background: transparent;
+    border-right: none;
+    font-size: 10px;
+  }
+
+  .lane-ts-label {
+    flex-shrink: 0;
+    font-size: 9.5px;
+    color: var(--md-sys-color-outline);
+    white-space: nowrap;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Semantic Event Badges */
+  .ev-decision_start { background: #3b82f6; }
+  .ev-prompt { background: #8b5cf6; }
+  .ev-llm_output { background: #10b981; }
+  .ev-route { background: #f59e0b; }
+  .ev-decision_end { background: #64748b; }
+  .ev-media_convert { background: #ec4899; }
+  .ev-task_start { background: #06b6d4; }
+  .ev-task_done { background: #22c55e; }
+  .ev-memory_warm { background: #a855f7; }
+  .ev-search_done { background: #d97706; }
+  .ev-unknown { background: #94a3b8; }
+
+  /* Translation & Highlighting */
+  .tl-line {
+    font-size: 13.5px;
+    line-height: 1.8;
+    padding: 3px 0;
+  }
+
+  .tl-kw { font-weight: 700; color: var(--md-sys-color-on-surface); }
+  .tl-attr { color: var(--md-sys-color-error); font-weight: 600; }
+  .tl-val {
+    color: var(--md-sys-color-on-warning-container);
+    background-color: var(--md-sys-color-warning-container);
+    padding: 1px 6px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+  }
+  .tl-sess {
+    color: var(--md-sys-color-on-primary-container);
+    background-color: var(--md-sys-color-primary-container);
+    padding: 1px 6px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    font-weight: 500;
+  }
+  .tl-quote {
+    color: var(--md-sys-color-on-error-container);
+    background-color: var(--md-sys-color-error-container);
+    padding: 1px 6px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+  }
+  .tl-tool {
+    color: var(--md-sys-color-on-secondary-container);
+    background-color: var(--md-sys-color-secondary-container);
+    padding: 1px 6px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    font-weight: 500;
+  }
+  .tl-num {
+    color: var(--md-sys-color-tertiary);
+    font-weight: 700;
+  }
+
+  /* --------------------------------------------------------------------------
+     14. M3 POPUPS, DIALOGS & NOTIFICATION TOASTS
+     -------------------------------------------------------------------------- */
+  .tool-pop {
+    position: fixed;
+    z-index: 9999;
+    width: 380px;
+    max-width: 48vw;
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-large);
+    box-shadow: var(--md-sys-elevation-4);
+    padding: 14px 16px;
+    text-align: left;
+    backdrop-filter: blur(12px);
+  }
+
+  .tool-pop .pop-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .tool-pop .pop-ts {
+    font-size: 11px;
+    color: var(--md-sys-color-outline);
+    margin-bottom: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-pop .pop-kv {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .tool-pop .pop-kv b {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .tool-pop .pop-result {
+    margin-top: 8px;
+    font-size: 12px;
+    max-height: 180px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--md-sys-shape-corner-small);
+    padding: 8px 10px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .tool-pop .pop-close {
+    margin-left: auto;
+    cursor: pointer;
+    color: var(--md-sys-color-outline);
+    font-size: 16px;
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+  }
+
+  .tool-pop .pop-close:hover {
+    color: var(--md-sys-color-error);
+  }
+
+  /* Toast Notification Center */
+  #toast,
+  .toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .toast-item,
+  .toast {
+    pointer-events: auto;
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    border-radius: var(--md-sys-shape-corner-small);
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--md-sys-elevation-3);
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+    transition: opacity var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-emphasized),
+                transform var(--md-sys-motion-duration-short) var(--md-sys-motion-easing-emphasized);
+    max-width: 380px;
+    word-break: break-word;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toast-item.show,
+  .toast {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .toast-item.ok,
+  .toast.ok {
+    background-color: #052e16;
+    color: #86efac;
+    border: 1px solid #166534;
+  }
+
+  .toast-item.err,
+  .toast.err {
+    background-color: #450a0a;
+    color: #fca5a5;
+    border: 1px solid #991b1b;
+  }
+
+  /* --------------------------------------------------------------------------
+     15. M3 GROUP CARDS, CONFIG GRID & MISC UTILITIES
+     -------------------------------------------------------------------------- */
+  .group-list,
+  .env-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .group-card,
+  .env-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-surface-container-low);
+    transition: border-color var(--md-sys-motion-duration-short),
+                box-shadow var(--md-sys-motion-duration-short);
+  }
+
+  .group-card:hover,
+  .env-row:hover {
+    border-color: var(--md-sys-color-outline);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+
+  .gc-name {
+    flex: 1;
+    min-width: 130px;
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .gc-select {
+    min-width: 200px;
+  }
+
+  .gc-extra {
+    flex: 1.4;
+    min-width: 200px;
+  }
+
+  .gc-extra input {
+    width: 100%;
+  }
+
+  .gc-save {
+    flex-shrink: 0;
+  }
+
+  /* Configuration Grid */
+  .cfg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .cfg-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-surface-container-low);
+    transition: border-color var(--md-sys-motion-duration-short);
+  }
+
+  .cfg-item:hover {
+    border-color: var(--md-sys-color-outline);
+  }
+
+  .cfg-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .cfg-interval {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cfg-interval input {
+    width: 100px;
+  }
+
+  /* Empty State & Spinners */
+  .empty {
+    text-align: center;
+    padding: 36px 14px;
+    color: var(--md-sys-color-outline);
+    font-size: 13.5px;
+  }
+
+  .empty::before {
+    content: "—";
+    display: block;
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--md-sys-color-outline-variant);
+  }
+
+  .loading {
+    color: var(--md-sys-color-outline);
+    font-size: 12.5px;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--md-sys-color-outline-variant);
+    border-top-color: var(--md-sys-color-primary);
+    border-radius: 50%;
+    animation: m3-spin 0.8s linear infinite;
+  }
+
+  @keyframes m3-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Fact Cards */
+  .fact-card {
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+
+  .fact-card .fact-id {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--md-sys-color-outline);
+  }
+
+  .fact-card .fact-content {
+    font-size: 13.5px;
+    margin-top: 6px;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .fact-card .fact-meta {
+    font-size: 11.5px;
+    color: var(--md-sys-color-outline);
+    margin-top: 4px;
+  }
+
+  .fact-card.new {
+    border-left: 3px solid var(--md-sys-color-primary);
+  }
+
+  /* Helper Color Utilities */
+  .dim { color: var(--md-sys-color-outline); }
+  .ok { color: var(--md-sys-color-success); }
+  .warn { color: var(--md-sys-color-warning); }
+</style>
+</head>
+<body>
+<div class="app md-app-layout">
+  <!-- ===================== MD3 Navigation Rail ===================== -->
+  <aside class="sidebar md-nav-rail" aria-label="全局主导航">
+    <!-- 品牌与图标 -->
+    <div class="brand md-nav-rail__header">
+      <div class="logo md-nav-rail__brand-title">Wechat-Agent</div>
+      <div class="sub md-nav-rail__brand-subtitle">控制面（Control Plane）</div>
+    </div>
+
+    <!-- M3 Navigation Rail 目的地列表 -->
+    <nav class="nav md-nav-rail__items" id="nav" role="navigation">
+      <button class="nav-item md-nav-rail__item" data-tab="console" onclick="showTab('console')" title="总览">
+        <span class="md-nav-rail__icon-container">
+          <span class="ico md-nav-rail__icon">▣</span>
+        </span>
+        <span class="md-nav-rail__label">总览</span>
+      </button>
+
+      <button class="nav-item md-nav-rail__item" data-tab="live" onclick="showTab('live')" title="实况">
+        <span class="md-nav-rail__icon-container">
+          <span class="ico md-nav-rail__icon">◉</span>
+        </span>
+        <span class="md-nav-rail__label">实况</span>
+      </button>
+
+      <button class="nav-item md-nav-rail__item" data-tab="prompts" onclick="showTab('prompts')" title="内容">
+        <span class="md-nav-rail__icon-container">
+          <span class="ico md-nav-rail__icon">✎</span>
+        </span>
+        <span class="md-nav-rail__label">内容</span>
+      </button>
+
+      <button class="nav-item md-nav-rail__item" data-tab="groups" onclick="showTab('groups')" title="配置">
+        <span class="md-nav-rail__icon-container">
+          <span class="ico md-nav-rail__icon">⚙</span>
+        </span>
+        <span class="md-nav-rail__label">配置</span>
+      </button>
+
+      <button class="nav-item md-nav-rail__item" data-tab="emojis" onclick="showTab('emojis')" title="工具">
+        <span class="md-nav-rail__icon-container">
+          <span class="ico md-nav-rail__icon">🧰</span>
+        </span>
+        <span class="md-nav-rail__label">工具</span>
+      </button>
+    </nav>
+
+    <!-- Navigation Rail 底部：Agent 状态指示器 -->
+    <div class="nav-foot md-nav-rail__footer">
+      <div class="agent-line md-nav-rail__status-card">
+        <span class="md-status-chip">
+          <span class="agent-dot md-agent-indicator-dot" id="nav-agent-dot"></span>
+          <b id="nav-agent-state" class="md-agent-state-label">—</b>
+        </span>
+      </div>
+      <div class="md-nav-rail__meta" style="margin-top:6px">网关 gateway · 13014</div>
+    </div>
+  </aside>
+
+  <!-- ===================== MD3 Main Content Area ===================== -->
+  <main class="main md-main-content">
+    <!-- MD3 Top App Bar -->
+    <header class="topbar md-top-app-bar">
+      <div class="topbar-left md-top-app-bar__title-group">
+        <h1 id="page-title" class="md-top-app-bar__title">实况</h1>
+        <div class="page md-top-app-bar__subtitle" id="page-sub"></div>
+      </div>
+      <div class="topbar-actions md-top-app-bar__actions">
+        <span class="agent-dot md-agent-indicator-dot" id="top-agent-dot"></span>
+        <span class="top-agent-state md-top-app-bar__state" id="top-agent-state">—</span>
+        <span class="top-agent-model md-top-app-bar__model" id="top-agent-model"></span>
+        <button class="btn sm md-btn md-btn--tonal" onclick="showTab('console')">总览</button>
+      </div>
+    </header>
+
+    <!-- 页面主体容器 -->
+    <div class="content md-content-container">
+
+      <!-- ===================== 页面1: 运行实况 (pane-live) ===================== -->
+      <section class="pane md-pane" id="pane-live" role="tabpanel" aria-labelledby="live">
+        <div class="subtab-body md-subtab-pane" id="sub-live-live">
+          <div class="grid2 md-grid-2col">
+            <!-- 正在执行 -->
+            <div class="card md-card md-card--elevated">
+              <h2 class="md-card__header md-typescale-title-medium">
+                正在执行 <span class="badge green md-badge md-badge--success" id="live-current-tag">无</span>
+              </h2>
+              <div class="scroll mid md-card__content md-scroll-container" id="live-current"></div>
+            </div>
+
+            <!-- 水位 -->
+            <div class="card md-card md-card--elevated">
+              <h2 class="md-card__header md-typescale-title-medium">水位（已决策到的最新消息号）</h2>
+              <div class="scroll mid md-card__content md-scroll-container" id="live-wm"></div>
+            </div>
+
+            <!-- Proxy 流水 -->
+            <div class="card span2 md-card md-card--elevated md-grid-span2" style="height:38vh">
+              <h2 class="md-card__header md-typescale-title-medium">
+                Proxy 流水 <span class="badge coral md-badge md-badge--error" id="live-evcount"></span>
+                <span class="badge md-badge md-badge--neutral" id="live-cache">缓存 -</span>
+              </h2>
+              <div class="grid-flow md-card__content" id="live-flow"></div>
+            </div>
+
+            <!-- 事件详情 -->
+            <div class="card span2 md-card md-card--elevated md-grid-span2">
+              <h2 class="md-card__header md-typescale-title-medium">
+                事件详情 <span class="dim md-text-dim" id="live-detail-title"></span>
+              </h2>
+              <div class="split md-split-pane" style="flex:1">
+                <div class="col-list md-list-column" style="flex:1">
+                  <div class="scroll tall md-scroll-container" id="live-detail-tl"></div>
+                </div>
+                <div class="col-detail md-detail-column" style="flex:1.4">
+                  <div class="scroll tall md-scroll-container" id="live-detail-raw"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 工具流水 -->
+            <div class="card span2 md-card md-card--elevated md-grid-span2">
+              <h2 class="md-card__header md-typescale-title-medium">
+                工具流水
+                <span class="badge coral md-badge md-badge--error" id="tool-task-n">task 0</span>
+                <span class="badge md-badge" style="background:#7a6f3d" id="tool-web-n">websearch 0</span>
+                <span class="badge md-badge" style="background:#9c6fb8" id="tool-mem-n">memory 0</span>
+              </h2>
+              <div class="tool-cols md-card__content" id="tool-cols"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 页面2: 内容 (pane-content) ===================== -->
+      <section class="pane md-pane" id="pane-content" role="tabpanel" aria-labelledby="prompts">
+        <!-- MD3 Primary Tabs -->
+        <nav class="subtab md-tabs" role="tablist">
+          <button class="subtab-btn active md-tab md-tab--active" data-sub="prompts" onclick="showSub('content','prompts')" role="tab">
+            <span class="md-tab__label">Prompt 编辑</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="personas" onclick="showSub('content','personas')" role="tab">
+            <span class="md-tab__label">人格卡</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="memory" onclick="showSub('content','memory')" role="tab">
+            <span class="md-tab__label">记忆</span>
+          </button>
+        </nav>
+
+        <!-- 子面板：Prompt 编辑 -->
+        <div class="subtab-body md-subtab-pane" id="sub-content-prompts" style="display:none">
+          <div class="editor-wrap md-editor-container" style="height:100%">
+            <div class="filelist md-file-list" id="filelist"></div>
+            <div class="editor md-editor">
+              <div class="bar md-editor__toolbar">
+                <span id="cur" class="md-editor__filename">未选择文件</span>
+                <button class="btn sm md-btn md-btn--filled md-btn--sm" onclick="saveFile()">保存</button>
+                <span id="dirty" class="md-dirty-badge" style="display:none">● 未保存</span>
+                <span id="msg" class="md-msg-badge"></span>
+              </div>
+              <textarea id="ta" class="md-textarea md-text-field__input" oninput="markDirty()"
+                placeholder="左侧选择文件开始编辑"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子面板：人格卡 -->
+        <div class="subtab-body md-subtab-pane" id="sub-content-personas" style="display:none">
+          <div class="editor-wrap md-editor-container" style="height:100%">
+            <div class="filelist md-file-list" id="filelist-p"></div>
+            <div class="editor md-editor">
+              <div class="bar md-editor__toolbar">
+                <span id="cur-p" class="md-editor__filename">未选择文件</span>
+                <button class="btn sm md-btn md-btn--filled md-btn--sm" onclick="saveFileP()">保存</button>
+                <span id="dirty-p" class="md-dirty-badge" style="display:none">● 未保存</span>
+                <span id="msg-p" class="md-msg-badge"></span>
+              </div>
+              <textarea id="ta-p" class="md-textarea md-text-field__input" oninput="markDirtyP()"
+                placeholder="左侧选择人格卡开始编辑"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子面板：长期记忆 -->
+        <div class="subtab-body md-subtab-pane" id="sub-content-memory" style="display:none">
+          <div class="card md-card md-card--elevated" style="flex:1">
+            <h2 class="md-card__header md-typescale-title-medium">
+              长期记忆 <span class="badge coral md-badge md-badge--error" id="mem-count"></span>
+            </h2>
+            <div class="split md-split-pane" style="flex:1">
+              <div class="col-list md-list-column">
+                <div class="scroll md-scroll-container" id="mem-file-list"></div>
+              </div>
+              <div class="col-detail md-detail-column">
+                <div class="scroll md-scroll-container" id="mem-file-detail"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 页面3: 配置 (pane-config) ===================== -->
+      <section class="pane md-pane" id="pane-config" role="tabpanel" aria-labelledby="groups">
+        <!-- MD3 Primary Tabs -->
+        <nav class="subtab md-tabs" role="tablist">
+          <button class="subtab-btn active md-tab md-tab--active" data-sub="groups" onclick="showSub('config','groups')" role="tab">
+            <span class="md-tab__label">群聊配置</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="sessionmodel" onclick="showSub('config','sessionmodel')" role="tab">
+            <span class="md-tab__label">会话模型</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="runtime" onclick="showSub('config','runtime')" role="tab">
+            <span class="md-tab__label">运行配置</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="env" onclick="showSub('config','env')" role="tab">
+            <span class="md-tab__label">密钥</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="console" onclick="showSub('config','console')" role="tab">
+            <span class="md-tab__label">控制台</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="files" onclick="showSub('config','files')" role="tab">
+            <span class="md-tab__label">文件</span>
+          </button>
+        </nav>
+
+        <div class="subtab-body md-subtab-pane" id="sub-config-groups" style="display:none"></div>
+
+        <!-- 子面板：每会话决策模型 -->
+        <div class="subtab-body md-subtab-pane" id="sub-config-sessionmodel" style="display:none">
+          <div class="card md-card md-card--elevated" style="flex:1">
+            <h2 class="md-card__header md-typescale-title-medium">
+              每会话决策模型 <span class="badge coral md-badge md-badge--error">session_config.json 热生效</span>
+            </h2>
+            <div class="dim md-text-dim" style="font-size:13px;margin-bottom:10px">
+              给指定会话选专用决策模型与 prompt 携带选项；留空 = 跟随全局。
+              「带记忆」关闭可减少无用记忆注入（省 token、提升专注）；
+              「带历史」关闭则本轮只带新消息；goal 注入【本群目标】块让模型按目标工作。
+            </div>
+            <div class="scroll md-scroll-container" id="sessionmodel-list" style="flex:1"></div>
+          </div>
+        </div>
+
+        <div class="subtab-body md-subtab-pane" id="sub-config-runtime" style="display:none"></div>
+        <div class="subtab-body md-subtab-pane" id="sub-config-env" style="display:none"></div>
+
+        <!-- 子面板：控制台 -->
+        <div class="subtab-body md-subtab-pane" id="sub-config-console" style="display:none">
+          <!-- Agent 状态与控制 -->
+          <div class="card console-hero md-card md-card--elevated">
+            <div id="console-status" class="md-console-status"></div>
+          </div>
+
+          <!-- 正在执行 + 时序队列 -->
+          <div class="grid2 console-now md-grid-2col">
+            <div class="card md-card md-card--elevated">
+              <h2 class="md-card__header md-typescale-title-medium">正在执行</h2>
+              <div class="scroll mid md-card__content md-scroll-container" id="console-current"></div>
+            </div>
+            <div class="card md-card md-card--elevated">
+              <h2 class="md-card__header md-typescale-title-medium">
+                时序队列 <span class="badge md-badge md-badge--neutral" id="console-queue-n"></span>
+              </h2>
+              <div class="scroll mid md-card__content md-scroll-container" id="console-queue"></div>
+            </div>
+          </div>
+
+          <!-- Agent 日志 -->
+          <div class="card console-logcard md-card md-card--elevated">
+            <div class="console-logbar md-card__header">
+              <span class="log-title md-typescale-title-medium">Agent 日志</span>
+              <span class="badge coral md-badge md-badge--error">尾部 200 行</span>
+              <select id="log-file" class="ipt md-select__native-control" onchange="switchLogFile(this.value)"></select>
+              <span class="dim log-hint md-text-dim">运行中每 3s 自动刷新 · 可切换历史轮转日志</span>
+            </div>
+            <div class="scroll md-card__content md-scroll-container" id="console-log"></div>
+          </div>
+
+          <!-- 旁注 + 决策模型 -->
+          <div class="grid2 console-forms md-grid-2col">
+            <div class="card md-card md-card--elevated">
+              <h2 class="md-card__header md-typescale-title-medium">旁注</h2>
+              <div class="dim md-text-dim" style="font-size:12px;margin-bottom:10px">
+                向指定会话注入一条消息并触发一次决策，agent 可能因此真的回复 / 发送消息。仅用于手动驱动或调试。
+              </div>
+              <div class="aside-form md-form-container">
+                <input id="aside-session" class="ipt md-text-field__input" placeholder="目标会话（如：示例群C）" list="aside-sessions"/>
+                <datalist id="aside-sessions"></datalist>
+                <input id="aside-sender" class="ipt md-text-field__input" placeholder="发送者昵称（默认主人）" />
+                <textarea id="aside-text" class="ipt md-text-field__input md-textarea" rows="3" placeholder="要注入的消息内容……"></textarea>
+                <button class="btn md-btn md-btn--filled" onclick="sendAside()">注入旁注</button>
+                <span id="aside-result" class="aside-result md-form-result"></span>
+              </div>
+            </div>
+
+            <div class="card md-card md-card--elevated">
+              <h2 class="md-card__header md-typescale-title-medium">
+                决策模型 <span class="badge coral md-badge md-badge--error">热切换 · 不重启</span>
+              </h2>
+              <div id="dm-live" class="dim md-text-dim" style="margin-bottom:10px"></div>
+              <div class="aside-form md-form-container">
+                <div class="form-row md-form-row">
+                  <label class="md-form-label">provider</label>
+                  <select id="dm-provider" class="ipt md-select__native-control" onchange="updateDmModels()"></select>
+                </div>
+                <div class="form-row md-form-row">
+                  <label class="md-form-label">model</label>
+                  <select id="dm-model" class="ipt md-select__native-control"></select>
+                </div>
+                <div class="form-row md-form-row">
+                  <label class="md-form-label">token 下限</label>
+                  <input id="dm-floor" type="number" class="ipt md-text-field__input" placeholder="256"/>
+                  <label class="md-form-label" style="min-width:auto;margin-left:12px">上限</label>
+                  <input id="dm-ceiling" type="number" class="ipt md-text-field__input" placeholder="0"/>
+                </div>
+                <div class="dim md-text-dim" style="font-size:11px">留空 / 0 = 模型默认；思考型模型下限建议 ≥256</div>
+                <button class="btn md-btn md-btn--filled" onclick="saveDecisionModel()">保存并热切换</button>
+                <span id="dm-result" class="aside-result md-form-result"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子面板：工作区文件 -->
+        <div class="subtab-body md-subtab-pane" id="sub-config-files" style="display:none">
+          <div class="card md-card md-card--elevated" style="flex:1">
+            <h2 class="md-card__header md-typescale-title-medium">
+              工作区文件 <span class="badge coral md-badge md-badge--error" id="files-path"></span>
+            </h2>
+            <div class="split md-split-pane" style="flex:1">
+              <div class="col-list md-list-column" style="width:360px">
+                <div class="scroll md-scroll-container" id="files-list"></div>
+              </div>
+              <div class="col-detail md-detail-column">
+                <div class="scroll md-scroll-container" id="files-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 页面4: 工具 (pane-tools) ===================== -->
+      <section class="pane md-pane" id="pane-tools" role="tabpanel" aria-labelledby="emojis">
+        <!-- MD3 Primary Tabs -->
+        <nav class="subtab md-tabs" role="tablist">
+          <button class="subtab-btn active md-tab md-tab--active" data-sub="emojis" onclick="showSub('tools','emojis')" role="tab">
+            <span class="md-tab__label">表情包</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="replay" onclick="showSub('tools','replay')" role="tab">
+            <span class="md-tab__label">模型对比</span>
+          </button>
+          <button class="subtab-btn md-tab" data-sub="tts" onclick="showSub('tools','tts')" role="tab">
+            <span class="md-tab__label">TTS 对比</span>
+          </button>
+        </nav>
+
+        <!-- 工具子面板：表情包 -->
+        <div class="subtab-body md-subtab-pane" id="sub-tools-emojis" style="display:none;flex-direction:column">
+          <div class="md-search-bar-row" style="display:flex;gap:12px;margin-bottom:12px;flex-shrink:0">
+            <input id="emoji-q" class="md-search-input" type="text" placeholder="搜索表情包（关键词、序号、文字...）"
+                   style="flex:1;padding:8px 14px;border:1px solid var(--hairline);
+                          border-radius:var(--r-pill);font-size:14px;font-family:inherit"
+                   onkeydown="if(event.key==='Enter')emojiSearch(1)">
+            <button class="md-btn md-btn--filled" onclick="emojiSearch(1)" style="padding:8px 20px;border-radius:var(--r-pill);
+              background:var(--primary);color:#fff;border:none;cursor:pointer;font-family:inherit;
+              font-size:14px">搜索</button>
+            <label class="md-checkbox-label" style="display:flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)">
+              <input type="checkbox" id="emoji-to" class="md-checkbox" onchange="emojiSearch(1)">仅文字</label>
+          </div>
+          <div class="split md-split-pane" style="flex:1;min-height:0">
+            <div class="col-list md-list-column" style="width:380px">
+              <div class="md-list-meta-bar" style="display:flex;justify-content:space-between;padding:4px 8px;
+                font-size:12px;color:var(--muted)">
+                <span id="emoji-info" class="md-list-meta-info">加载中...</span>
+                <span id="emoji-total" class="md-list-meta-total" style="color:var(--muted)"></span>
+              </div>
+              <div class="scroll md-scroll-container" id="emoji-list" style="flex:1"></div>
+              <div class="md-pagination" style="display:flex;gap:8px;justify-content:center;padding:8px" id="emoji-pager"></div>
+            </div>
+            <div class="col-detail md-detail-column">
+              <div class="md-preview-container" style="display:flex;flex-direction:column;align-items:center;overflow-y:auto;height:100%"
+                   id="emoji-preview">
+                <div class="empty md-empty-state" style="padding:40px">← 点击左侧条目查看表情包</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 工具子面板：模型对比 (Replay) -->
+        <div class="subtab-body md-subtab-pane" id="sub-tools-replay" style="display:none;flex-direction:column">
+          <div class="md-filter-row" style="display:flex;gap:12px;margin-bottom:12px;flex-shrink:0;flex-wrap:wrap;align-items:center">
+            <select id="replay-sel" class="md-select" onchange="loadReplayReport(this.value)"
+                    style="padding:8px 14px;border:1px solid var(--hairline);
+                           border-radius:var(--r-pill);font-size:14px;font-family:inherit;
+                           background:var(--canvas);min-width:280px"></select>
+            <button class="md-btn md-btn--filled" onclick="loadReplay()" style="padding:8px 20px;border-radius:var(--r-pill);
+              background:var(--primary);color:#fff;border:none;cursor:pointer;font-family:inherit;
+              font-size:14px">刷新</button>
+            <span class="dim md-text-dim" id="replay-meta"></span>
+          </div>
+          <div class="card md-card md-card--elevated" style="flex-shrink:0;margin-bottom:14px">
+            <h2 class="md-card__header md-typescale-title-medium">
+              概览 <span class="badge coral md-badge md-badge--error" id="replay-stat"></span>
+            </h2>
+            <div id="replay-summary" class="dim md-card__content md-text-dim" style="font-size:13px"></div>
+          </div>
+          <div id="replay-groups" class="md-replay-groups-list" style="display:flex;flex-direction:column;gap:16px;overflow-y:auto;flex:1"></div>
+        </div>
+
+        <!-- 工具子面板：TTS 对比 -->
+        <div class="subtab-body md-subtab-pane" id="sub-tools-tts" style="display:none;flex-direction:column">
+          <div class="md-tts-control-bar" style="display:flex;gap:12px;margin-bottom:12px;flex-shrink:0;flex-wrap:wrap;align-items:center">
+            <input id="tts-text" class="md-text-field__input" type="text" placeholder="输入要合成的文本（猫娘台词…）"
+                   style="flex:1;min-width:320px;padding:8px 14px;border:1px solid var(--hairline);
+                          border-radius:var(--r-pill);font-size:14px;font-family:inherit"
+                   onkeydown="if(event.key==='Enter')ttsCompare()">
+            <label class="md-control-label" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">
+              MiMo<select id="tts-mimo-mode" class="md-select" onchange="onTtsMode()"
+                      style="padding:6px 10px;border:1px solid var(--hairline);border-radius:var(--r-pill);
+                             font-size:13px;font-family:inherit;background:var(--canvas)"></select>
+              <select id="tts-mimo-voice" class="md-select"
+                      style="padding:6px 10px;border:1px solid var(--hairline);border-radius:var(--r-pill);
+                             font-size:13px;font-family:inherit;background:var(--canvas)"></select>
+            </label>
+            <label class="md-control-label" style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">
+              MiniMax<select id="tts-mm-mode" class="md-select"
+                      style="padding:6px 10px;border:1px solid var(--hairline);border-radius:var(--r-pill);
+                             font-size:13px;font-family:inherit;background:var(--canvas)"></select>
+              <select id="tts-mm-voice" class="md-select"
+                      style="padding:6px 10px;border:1px solid var(--hairline);border-radius:var(--r-pill);
+                             font-size:13px;font-family:inherit;background:var(--canvas)"></select>
+            </label>
+            <input id="tts-mimo-design" class="md-text-field__input" type="text" placeholder="音色设计描述（design 模式用）"
+                   style="display:none;min-width:240px;padding:8px 14px;border:1px solid var(--hairline);
+                          border-radius:var(--r-pill);font-size:14px;font-family:inherit">
+            <button id="tts-go" class="md-btn md-btn--filled" onclick="ttsCompare()" style="padding:8px 20px;border-radius:var(--r-pill);
+              background:var(--primary);color:#fff;border:none;cursor:pointer;font-family:inherit;
+              font-size:14px">合成对比</button>
+          </div>
+
+          <div class="split md-split-pane" style="flex:1;min-height:0">
+            <div class="md-split-col" style="flex:1;display:flex;flex-direction:column;min-width:0">
+              <div class="md-section-title" style="font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600">
+                MiMo TTS <span class="dim md-text-dim">(mimo-v2.5-tts)</span>
+              </div>
+              <div id="tts-mimo-result" class="scroll md-scroll-container" style="flex:1">
+                <div class="empty md-empty-state" style="padding:40px">输入文本后点「合成对比」</div>
+              </div>
+            </div>
+            <div class="md-split-col" style="flex:1;display:flex;flex-direction:column;min-width:0;
+                        border-left:1px solid var(--border-light);padding-left:14px">
+              <div class="md-section-title" style="font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:600">
+                MiniMax TTS <span class="dim md-text-dim">(speech-2.8-hd)</span>
+              </div>
+              <div id="tts-mm-result" class="scroll md-scroll-container" style="flex:1">
+                <div class="empty md-empty-state" style="padding:40px">输入文本后点「合成对比」</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TTS 作品集 -->
+          <div class="md-section-block" style="flex-shrink:0;margin-top:16px;border-top:1px solid var(--border-light);padding-top:12px">
+            <div class="md-section-title" style="font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:600">
+              作品集 <span class="dim md-text-dim">（MiMo 24k vs VoxCPM2 48k，直接点播对比）</span>
+              <button class="md-btn md-btn--outlined md-btn--sm" onclick="loadShowcase()" style="margin-left:8px;padding:4px 12px;border-radius:var(--r-pill);
+                border:1px solid var(--hairline);background:var(--canvas);cursor:pointer;
+                font-family:inherit;font-size:12px">刷新</button>
+            </div>
+            <div id="tts-showcase" class="md-showcase-grid" style="display:flex;flex-wrap:wrap;gap:12px">
+              <div class="empty md-empty-state">加载中…</div>
+            </div>
+          </div>
+
+          <!-- NekoAudio 素材试听 -->
+          <div class="md-section-block" style="flex-shrink:0;margin-top:16px;border-top:1px solid var(--border-light);padding-top:12px">
+            <div class="md-section-title" style="font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:600">
+              NekoAudio 素材试听 <span class="dim md-text-dim">（已下载 45 句 · 24kHz 合成音 · 判断素材音质）</span>
+              <button class="md-btn md-btn--outlined md-btn--sm" onclick="loadNeko()" style="margin-left:8px;padding:4px 12px;border-radius:var(--r-pill);
+                border:1px solid var(--hairline);background:var(--canvas);cursor:pointer;
+                font-family:inherit;font-size:12px">刷新</button>
+            </div>
+            <div id="tts-neko" class="scroll md-scroll-container" style="max-height:340px;display:flex;flex-direction:column;gap:8px">
+              <div class="empty md-empty-state">加载中…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- 全局提示 Snackbar / Toast 容器 -->
+<div id="toast" class="toast-wrap md-snackbar-container"></div>
+<script src="/static/js/replay.js"></script>
+<script>
+let curPath = null, savedContent = "", dirty = false, curTab = "live";
+
+function api(path, opts) {
+  return fetch(path, opts).then(r => r.json().then(j => {
+    if (!r.ok) throw new Error(j.error || r.status);
+    return j;
+  }));
+}
+function esc(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;');
+}
+// toast 提示（替代 alert）
+function toast(msg, kind) {
+  const t = document.createElement('div');
+  t.className = 'toast-item ' + (kind || '');
+  t.textContent = msg;
+  document.getElementById('toast').appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 300);
+  }, 3200);
+}
+// 侧边栏 + 顶栏 agent 状态灯（5s 轮询，全局可见）
+function refreshNavAgent() {
+  api('/api/agent/status').then(j => {
+    const state = (j.agent || {}).state || (j.mode === 'embedded' ? 'embedded' : 'stopped');
+    const label = state === 'running' ? 'Agent 运行中'
+                : state === 'crashed' ? 'Agent 崩溃'
+                : state === 'embedded' ? '内嵌模式' : 'Agent 未启动';
+    const dotCls = 'agent-dot ' + (state === 'running' ? 'running'
+                                  : state === 'crashed' ? 'crashed' : 'stopped');
+    // 侧边栏
+    const dot = document.getElementById('nav-agent-dot');
+    const txt = document.getElementById('nav-agent-state');
+    if (dot) dot.className = dotCls;
+    if (txt) txt.textContent = label;
+    // 顶栏
+    const tdot = document.getElementById('top-agent-dot');
+    const ttxt = document.getElementById('top-agent-state');
+    if (tdot) tdot.className = dotCls;
+    if (ttxt) ttxt.textContent = label;
+    // 顶栏当前模型
+    api('/api/models').then(m => {
+      const mel = document.getElementById('top-agent-model');
+      if (mel && m.global) mel.textContent = m.global.provider + ' · ' + m.global.model;
+    }).catch(() => {});
+  }).catch(() => {});
+}
+setInterval(refreshNavAgent, 5000);
+refreshNavAgent();
+function markDirty() {
+  dirty = (document.getElementById('ta').value !== savedContent);
+  document.getElementById('dirty').style.display = dirty ? 'inline' : 'none';
+}
+window.onbeforeunload = () => dirty ? '有未保存的修改' : null;
+
+// tab → 所属分组
+const TAB_GROUP = {
+  live: 'monitor', status: 'monitor',
+  prompts: 'content', personas: 'content', memory: 'content',
+  groups: 'config', runtime: 'config', env: 'config',
+  console: 'config', files: 'config',
+};
+
+function toggleGroup(g) {
+  const sub = document.getElementById('sub-' + g);
+  const btn = document.querySelector('.nav-group[data-group="' + g + '"]');
+  const open = sub.classList.toggle('open');
+  if (btn) btn.classList.toggle('open', open);
+}
+
+function openGroupOf(name) {
+  const g = TAB_GROUP[name];
+  if (!g) return;
+  document.getElementById('sub-' + g).classList.add('open');
+  const btn = document.querySelector('.nav-group[data-group="' + g + '"]');
+  if (btn) btn.classList.add('open');
+}
+
+// 子标签映射: 主页面 → 子标签
+const PAGE_SUB = {
+  live: ['live'],
+  content: ['prompts', 'personas', 'memory'],
+  config: ['groups', 'sessionmodel', 'runtime', 'env', 'console', 'files'],
+  tools: ['emojis', 'replay', 'tts'],
+};
+
+// 子标签切换: 显示对应区块 + 首次加载时调用对应 load
+const SUB_LOAD = {
+  live: ['loadLive'],
+  content: ['loadFiles', 'loadFilesP', 'loadMemory'],
+  config: ['loadGroups', 'loadSessionModel', 'loadRuntime', 'loadEnv',
+           'loadConsole', 'loadFilesBrowser'],
+  tools: [null, 'loadReplay', 'loadTtsVoices'],   // emojis 手动搜索；replay/tts 首载
+};
+const SUB_PAGE = {live:'live', prompts:'content', personas:'content',
+                  memory:'content', groups:'config', runtime:'config',
+                  env:'config', console:'config', files:'config',
+                  tools:'tools', emojis:'tools', replay:'tools', tts:'tools'};
+let SUB_LOADED = {};
+
+function showSub(page, sub) {
+  curTab = sub;
+  // 高亮子标签
+  document.querySelectorAll('#pane-' + page + ' .subtab-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.sub === sub));
+  // 显示对应 body（直接操作内联样式，避免被 HTML 里的 display:none 挡住）
+  document.querySelectorAll('#pane-' + page + ' .subtab-body').forEach(b => {
+    b.style.display = 'none'; b.classList.remove('open');
+  });
+  const body = document.getElementById('sub-' + page + '-' + sub);
+  if (body) { body.style.display = 'flex'; body.classList.add('open'); }
+  // 加载数据(仅首次, 之后靠各自的定时器/手动刷新)
+  const pageIdx = PAGE_SUB[page] ? PAGE_SUB[page].indexOf(sub) : -1;
+  if (pageIdx >= 0) {
+    const loadList = SUB_LOAD[page];
+    if (loadList) {
+      const fn = loadList[pageIdx];
+      if (fn === 'loadFiles') { loadFiles('prompts'); }
+      else if (fn === 'loadFilesP') { loadFilesP(); }
+      else if (typeof window[fn] === 'function') window[fn]();
+    }
+  }
+  // 更新页面标题
+  const titles = {live:'实况', status:'状态', prompts:'Prompt 编辑', personas:'人格卡',
+                  memory:'记忆', groups:'群聊配置', sessionmodel:'会话模型',
+                  runtime:'运行配置', env:'密钥',
+                  console:'总览', files:'文件', emojis:'表情包', replay:'模型对比',
+                  tts:'TTS 对比'};
+  const subs = {live:'时序队列 · 正在执行 · 决策流水', status:'队列 / 水位 / 任务台账',
+                prompts:'输出协议 / 工具说明 / 模板', personas:'各会话态度卡',
+                memory:'长期记忆文件', groups:'每群热情度',
+                sessionmodel:'每会话决策模型 · 记忆/历史/目标配置',
+                runtime:'runtime.json 热生效', env:'workspace/.env 脱敏',
+                console:'Agent 进程管理', files:'工作区浏览',
+                emojis:'序号检索 · 内容搜索 · 图片预览',
+                replay:'k3 vs Gemini 回放对比 · workspace/gemini_replay',
+                tts:'MiMo vs MiniMax 语音合成对比'};
+  document.getElementById('page-title').textContent = titles[sub] || sub;
+  document.getElementById('page-sub').textContent = subs[sub] || '';
+}
+
+function showTab(name) {
+  curTab = name;
+  const page = SUB_PAGE[name] || 'live';
+  // 显示主 pane
+  for (const pid of ['live', 'content', 'config', 'tools']) {
+    const el = document.getElementById('pane-' + pid);
+    if (el) el.classList.toggle('active', pid === page);
+  }
+  // 侧边栏高亮（按一级入口名 name，而非 pane 名 page，支持"控制台/工具"这种 name≠page 的项）
+  for (const b of document.querySelectorAll('.nav-item'))
+    b.classList.toggle('active', b.dataset.tab === name);
+  showSub(page, name);
+}
+
+// ------------------------------------------------------------- 记忆页（左列表+右详情）
+let MEM_CUR = null;   // 当前选中的 memory 文件 path
+let MEM_TIMER = null;
+function loadMemory() {
+  api('/api/memory/files').then(j => {
+    const files = j.files || [];
+    document.getElementById('mem-count').textContent =
+      files.length + ' 个文件 / ' + files.reduce((a, f) => a + (f.count || 0), 0) + ' 条';
+    const listEl = document.getElementById('mem-file-list');
+    if (!files.length) {
+      listEl.innerHTML = '<div class="empty">暂无记忆（agent 尚未写入）</div>';
+      document.getElementById('mem-file-detail').innerHTML =
+        '<div class="empty">选择左侧文件查看详情</div>';
+      return;
+    }
+    let h = '';
+    for (const f of files) {
+      const t = f.mtime ? new Date(f.mtime * 1000).toLocaleString() : '';
+      const kindLabel = {global:'全局', user:'用户', session:'会话'}[f.kind] || f.kind;
+      const cls = f.kind === 'global' ? 'kind-global'
+                : f.kind === 'user' ? 'kind-user' : 'kind-session';
+      h += '<div class="item-row' + (f.path === MEM_CUR ? ' active' : '') +
+           '" data-path="' + esc(f.path) + '" onclick="openMemFile(this.dataset.path)">' +
+           '<span class="item-kind ' + cls + '">' + kindLabel + '</span>' +
+           '<span>' + esc(f.name) + '</span>' +
+           '<span class="item-meta">' + (f.count || 0) + '条</span></div>';
+    }
+    listEl.innerHTML = h;
+    // 自动打开第一个（最新修改的）
+    if (!MEM_CUR || !files.some(f => f.path === MEM_CUR)) {
+      MEM_CUR = files[0].path;
+    }
+    loadMemDetail();
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function openMemFile(path) {
+  MEM_CUR = path;
+  // 高亮刷新
+  document.querySelectorAll('#mem-file-list .item-row').forEach(el => {
+    el.classList.toggle('active', el.textContent.indexOf(
+      path.split('/').pop().slice(0, -5)) !== -1);
+  });
+  loadMemDetail();
+}
+
+function loadMemDetail() {
+  if (!MEM_CUR) return;
+  api('/api/memory/file?path=' + encodeURIComponent(MEM_CUR)).then(j => {
+    const el = document.getElementById('mem-file-detail');
+    const d = j.data || {};
+    const facts = d.facts || [];
+    const t = j.mtime ? new Date(j.mtime * 1000).toLocaleString() : '';
+    let h = '<div style="margin-bottom:10px"><b>' + esc(j.path) + '</b>' +
+            ' <span class="dim">更新于 ' + t + '</span></div>';
+    if (!facts.length) {
+      h += '<div class="empty">此文件暂无记忆条目</div>';
+    } else {
+      for (const f of facts) {
+        h += '<div class="fact-card">' +
+             '<span class="fact-id">' + esc(f.id || '') + '</span>' +
+             (f.key ? ' <span class="badge coral">' + esc(f.key) + '</span>' : '') +
+             '<div class="fact-content">' + esc(f.content || '') + '</div>' +
+             '<div class="fact-meta">scope=' + esc(f.scope || '') +
+             (f.source ? ' | 来源: ' + esc(f.source) : '') +
+             (f.updated_at ? ' | ' + new Date(f.updated_at * 1000).toLocaleString() : '') +
+             (f.confidence ? ' | 置信 ' + f.confidence : '') + '</div></div>';
+      }
+    }
+    el.innerHTML = h;
+  }).catch(e => toast(e.message, 'err'));
+}
+// 记忆页自动刷新（5s，新好友/新会话自动冒顶）
+setInterval(() => { if (curTab === 'memory') loadMemory(); }, 5000);
+
+// ------------------------------------------------------------- 模型对比（回放报告已移至 /static/js/replay.js）
+
+// ------------------------------------------------------------- TTS 对比（MiMo vs MiniMax）
+function loadTtsVoices() {
+  api('/api/tts/voices').then(j => {
+    const mm = document.getElementById('tts-mimo-mode');
+    const mv = document.getElementById('tts-mimo-voice');
+    const nm = document.getElementById('tts-mm-mode');
+    const nv = document.getElementById('tts-mm-voice');
+    if (mm) mm.innerHTML = Object.entries(j.mimo.modes || {}).map(([k, v]) =>
+      '<option value="' + esc(k) + '">' + esc(v) + '</option>').join('');
+    if (nm) nm.innerHTML = Object.entries(j.minimax.modes || {}).map(([k, v]) =>
+      '<option value="' + esc(k) + '">' + esc(v) + '</option>').join('');
+    if (mv) mv.innerHTML = (j.mimo.voices || []).map(v =>
+      '<option value="' + esc(v.id) + '">' + esc(v.id) + ' · ' + esc(v.label) + '</option>').join('');
+    if (nv) nv.innerHTML = (j.minimax.voices || []).map(v =>
+      '<option value="' + esc(v.id) + '">' + esc(v.label) + '</option>').join('');
+    if (j.mimo.default_mode && mm) mm.value = j.mimo.default_mode;
+    if (j.minimax.default_mode && nm) nm.value = j.minimax.default_mode;
+    if (j.mimo.default && mv) mv.value = j.mimo.default;
+    if (j.minimax.default && nv) nv.value = j.minimax.default;
+    const dd = document.getElementById('tts-mimo-design');
+    if (dd && j.mimo.design_default) dd.placeholder = j.mimo.design_default;
+    onTtsMode();
+    loadShowcase();
+    loadNeko();
+    if (!j.mimo.ready) toast('MiMo 缺 MIMO_API_KEY', 'err');
+    if (!j.minimax.ready) toast('MiniMax 缺 MINIMAX_API_KEY', 'err');
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function onTtsMode() {
+  const mm = document.getElementById('tts-mimo-mode');
+  const mv = document.getElementById('tts-mimo-voice');
+  const dd = document.getElementById('tts-mimo-design');
+  const nm = document.getElementById('tts-mm-mode');
+  const nv = document.getElementById('tts-mm-voice');
+  const mmode = mm ? mm.value : 'preset';
+  const nmode = nm ? nm.value : 'preset';
+  if (mv) mv.style.display = (mmode === 'preset') ? '' : 'none';
+  if (dd) dd.style.display = (mmode === 'design') ? '' : 'none';
+  if (nv) nv.style.display = (nmode === 'preset') ? '' : 'none';
+}
+
+function loadShowcase() {
+  const el = document.getElementById('tts-showcase');
+  if (!el) return;
+  api('/api/tts/showcase').then(j => {
+    const files = j.files || [];
+    if (!files.length) {
+      el.innerHTML = '<div class="empty">暂无作品（workspace/mimo_showcase 与 voxcpm_out 为空）</div>';
+      return;
+    }
+    el.innerHTML = files.map(f => {
+      const srcBadge = f.source === 'voxcpm'
+        ? '<span class="badge coral">VoxCPM2·48k</span>'
+        : '<span class="badge blue">MiMo·24k</span>';
+      return '<div style="border:1px solid var(--border-light);border-radius:var(--r-sm);' +
+        'padding:10px;min-width:260px;background:var(--surface)">' +
+        '<div style="font-size:12px;margin-bottom:6px;word-break:break-all">' +
+        srcBadge + ' ' + esc(f.name) + ' <span class="dim">' + f.duration + 's</span></div>' +
+        '<audio controls preload="none" src="/api/tts/showcase/audio?name=' +
+        encodeURIComponent(f.name) + '&source=' + encodeURIComponent(f.source || 'mimo') +
+        '" style="width:100%"></audio></div>';
+    }).join('');
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function loadNeko() {
+  const el = document.getElementById('tts-neko');
+  if (!el) return;
+  api('/api/tts/neko').then(j => {
+    const files = j.files || [];
+    if (!files.length) {
+      el.innerHTML = '<div class="empty">暂无素材（workspace/neko_audio/audio 为空）</div>';
+      return;
+    }
+    el.innerHTML = files.map(f => {
+      const idx = f.name.replace(/^00\//, '').replace('.wav', '');
+      return '<div style="border:1px solid var(--border-light);border-radius:var(--r-sm);' +
+        'padding:8px 10px;background:var(--surface)">' +
+        '<div style="font-size:12px;color:var(--ink-soft);margin-bottom:4px">' +
+        '<span class="badge">#' + esc(idx) + '</span> ' +
+        '<span class="dim">' + f.duration + 's</span> ' +
+        esc(f.talk || '（无台词）') + '</div>' +
+        '<audio controls preload="none" src="/api/tts/neko/audio?name=' +
+        encodeURIComponent(f.name) + '" style="width:100%"></audio></div>';
+    }).join('');
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function ttsCompare() {
+  const text = (document.getElementById('tts-text').value || '').trim();
+  if (!text) { toast('先输入要合成的文本', 'err'); return; }
+  const btn = document.getElementById('tts-go');
+  if (btn) { btn.disabled = true; btn.textContent = '合成中…'; }
+  const body = {
+    text: text,
+    mimo_mode: document.getElementById('tts-mimo-mode').value,
+    minimax_mode: document.getElementById('tts-mm-mode').value,
+    mimo_voice: document.getElementById('tts-mimo-voice').value,
+    minimax_voice: document.getElementById('tts-mm-voice').value,
+    mimo_design: document.getElementById('tts-mimo-design').value,
+  };
+  api('/api/tts/compare', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).then(j => {
+    renderTtsSide('tts-mimo-result', 'MiMo', j.mimo);
+    renderTtsSide('tts-mm-result', 'MiniMax', j.minimax);
+  }).catch(e => toast(e.message, 'err'))
+    .finally(() => { if (btn) { btn.disabled = false; btn.textContent = '合成对比'; } });
+}
+
+function renderTtsSide(elId, name, r) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  if (!r || !r.ok) {
+    el.innerHTML = '<div class="empty" style="padding:24px">' +
+      '<b>' + esc(name) + '</b>：' + esc((r && r.error) || '未配置 key') + '</div>';
+    return;
+  }
+  const meta = [esc(r.mode || ''), esc(r.voice || ''), r.latency_s + 's',
+                Math.round((r.bytes || 0) / 1024) + 'KB'].join(' · ');
+  el.innerHTML =
+    '<div class="dim" style="font-size:12px;margin-bottom:10px">' + meta + '</div>' +
+    '<audio controls src="' + r.data_url + '" style="width:100%;margin-bottom:10px"></audio>' +
+    '<div class="dim" style="font-size:11px;word-break:break-all">' +
+    r.data_url.slice(0, 60) + '…</div>';
+}
+
+// ------------------------------------------------------------- 控制台（agent 管理）
+let AGENT_TIMER = null;
+let LOG_CUR_FILE = '';   // 空 = 当前 agent.log；否则历史轮转文件名
+function loadLogFiles() {
+  api('/api/agent/logs_files').then(j => {
+    const sel = document.getElementById('log-file');
+    if (!sel) return;
+    const files = j.files || [];
+    sel.innerHTML = files.map(f =>
+      '<option value="' + esc(f.name) + '">' + esc(f.name) +
+      (f.current ? '（当前）' : '') + '</option>').join('');
+  }).catch(() => {});
+}
+function loadLogTail() {
+  const url = '/api/agent/logs?n=200' +
+    (LOG_CUR_FILE ? '&file=' + encodeURIComponent(LOG_CUR_FILE) : '');
+  api(url).then(j => {
+    const el = document.querySelector('#console-log pre');
+    if (el) el.textContent = j.log || '(无日志)';
+  }).catch(() => {});
+}
+function switchLogFile(name) { LOG_CUR_FILE = name || ''; loadLogTail(); }
+
+function loadConsole() {
+  loadAsideSessions();
+  loadDecisionModel();
+  loadLogFiles();
+  // 正在执行 + 时序队列（复用实况页的渲染逻辑，总览页独立容器）
+  Promise.all([
+    api('/api/status').catch(() => null),
+    api('/api/ops?n=100').catch(() => null),
+  ]).then(([st, ops]) => {
+    const cur = (st && st.current) || null;
+    const q = (st && st.queue) || [];
+    let winOps = [];
+    if (ops && ops.ops) {
+      if (cur && cur.ts) winOps = ops.ops.filter(o => o.ts >= cur.ts - 90);
+      else winOps = ops.ops.slice(0, 30);
+    }
+    renderCurrent(cur, winOps, 'console-current');
+    document.getElementById('console-queue').innerHTML = queueTable(q);
+    const n = document.getElementById('console-queue-n');
+    if (n) n.textContent = q.length ? q.length + ' 条' : '';
+  }).catch(() => {});
+  api('/api/agent/status').then(j => {
+    if (j.mode === 'embedded') {
+      document.getElementById('console-status').innerHTML =
+        '<div class="hero-crash"><b>⚠ 内嵌模式</b> —— ' +
+        '网关随 agent 主进程运行（python -m src.main --with-gateway），本页无法启停 agent。' +
+        '如需独立管理，请改用 systemd 服务 wechat-agent-gateway 运行网关。</div>';
+      document.getElementById('console-log').innerHTML =
+        '<div class="empty">日志由 agent 进程输出</div>';
+      return;
+    }
+    const a = j.agent || {};
+    const state = a.state || 'unknown';
+    const pid = a.pid ? ('PID ' + a.pid) : '-';
+    const st = a.started_at ? new Date(a.started_at * 1000).toLocaleTimeString()
+                            : '-';
+    const exit = a.exit ? ('退出码 ' + a.exit.code +
+                            (a.exit.ts ? ' @ ' + new Date(a.exit.ts * 1000)
+                             .toLocaleTimeString() : '')) : '';
+    let statusHtml =
+      '<div class="chip-row">' +
+      '<span class="badge ' + state + '">' + state + '</span>' +
+      '<span class="stat-chip">' + pid + '</span>' +
+      '<span class="stat-chip">启动 ' + st + '</span>' +
+      (exit ? '<span class="stat-chip">' + esc(exit) + '</span>' : '') +
+      '</div>';
+    if (state === 'crashed') {
+      statusHtml +=
+        '<div class="hero-crash"><b>⚠ Agent 已崩溃</b>' +
+        (exit ? '（' + esc(exit) + '）' : '') +
+        ' —— 请查看下方日志定位原因，处理后点「启动」恢复。</div>';
+    }
+    statusHtml +=
+      '<div class="hero-controls">' +
+      '<div class="hero-group">' +
+      '<div class="hero-label">Agent 进程控制</div>' +
+      '<div class="hero-btns">' +
+      '<button class="btn" onclick="agentAction(&quot;start&quot;)">启动</button>' +
+      '<button class="btn ghost" onclick="agentAction(&quot;stop&quot;)">停止</button>' +
+      '<button class="btn ghost" onclick="agentAction(&quot;restart&quot;)">重启</button>' +
+      '</div></div>' +
+      '<div class="hero-group">' +
+      '<div class="hero-label">网关自身（不影响 agent）</div>' +
+      '<div class="hero-btns">' +
+      '<button class="btn ghost" onclick="gatewayReload()">强制重载网关代码</button>' +
+      '<span class="dim" style="font-size:12px">改 src/gateway/*.py 通常自动热重载，此按钮仅手动强制</span>' +
+      '</div></div>' +
+      '</div>' +
+      '<div style="margin-top:12px"><span id="agent_msg"></span></div>';
+    document.getElementById('console-status').innerHTML = statusHtml;
+    document.getElementById('console-log').innerHTML =
+      '<pre class="log-pre">' + esc(j.log || '(无日志)') + '</pre>';
+    // 运行中自动刷新日志（保持用户选中的日志文件）
+    if (AGENT_TIMER) clearInterval(AGENT_TIMER);
+    if (state === 'running') {
+      AGENT_TIMER = setInterval(() => { loadLogTail(); }, 3000);
+    }
+  }).catch(e => toast(e.message, 'err'));
+}
+function agentAction(action) {
+  api('/api/agent/' + action, {method: 'POST'}).then(j => {
+    if (j.ok) toast(action === 'start' ? 'Agent 已启动'
+                : action === 'stop' ? 'Agent 已停止'
+                : 'Agent 已重启', 'ok');
+    else toast('操作失败：' + (j.error || '未知错误'), 'err');
+    loadConsole();
+    refreshNavAgent();
+  }).catch(e => toast(e.message, 'err'));
+}
+function loadAsideSessions() {
+  api('/api/groups').then(j => {
+    const names = (j.groups || []).map(g => g.name).filter(Boolean);
+    api('/api/memory/files').then(m => {
+      // 补充会话目录名（尽力而为；失败不影响）
+    }).catch(() => {});
+    const dl = document.getElementById('aside-sessions');
+    if (dl) dl.innerHTML = names.map(n =>
+        '<option value="' + esc(n) + '"></option>').join('');
+  }).catch(() => {});
+}
+function sendAside() {
+  const session = document.getElementById('aside-session').value.trim();
+  const text = document.getElementById('aside-text').value.trim();
+  const sender = document.getElementById('aside-sender').value.trim();
+  const res = document.getElementById('aside-result');
+  if (!session || !text) {
+    if (res) res.textContent = '会话和内容不能为空';
+    return;
+  }
+  if (!confirm('向「' + session + '」注入消息并触发一次决策？\nagent 可能因此真的回复 / 发送消息给对方。')) {
+    return;
+  }
+  if (res) { res.textContent = '发送中…'; res.className = 'aside-result'; }
+  api('/api/aside', {method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+    session, text, sender: sender || undefined})}).then(j => {
+    if (j.ok) {
+      if (res) { res.textContent = '已注入 ✓'; res.className = 'aside-result ok'; }
+      document.getElementById('aside-text').value = '';
+    } else {
+      if (res) { res.textContent = '失败：' + (j.error || '未知错误');
+                 res.className = 'aside-result err'; }
+    }
+  }).catch(e => {
+    if (res) { res.textContent = '请求失败：' + e.message;
+               res.className = 'aside-result err'; }
+  });
+}
+
+// ============================================================= 模型目录（中心配置器）
+// 所有「选模型」处（全局决策模型 / 每会话模型）都从 /api/models 拿清单，
+// 前端不再硬编码 provider→模型列表（此前 DM_MODELS 与后端 AVAILABLE_MODELS
+// 是两份不一致的清单）。
+let MODEL_CATALOG = null;   // {provider: [models]}
+let MODEL_DEFAULTS = {};    // {provider: default_model}
+
+function loadModelCatalog() {
+  return api('/api/models').then(j => {
+    MODEL_CATALOG = j.catalog || {};
+    MODEL_DEFAULTS = j.defaults || {};
+    return j;
+  });
+}
+
+// 决策模型切换（热插拔：保存 runtime.json + 转发 agent 回调端口即时生效）
+function updateDmModels() {
+  const p = document.getElementById('dm-provider').value;
+  const sel = document.getElementById('dm-model');
+  if (sel && MODEL_CATALOG) {
+    sel.innerHTML = (MODEL_CATALOG[p] || []).map(m =>
+      '<option value="' + m + '">' + m + '</option>').join('');
+  }
+}
+function loadDecisionModel() {
+  loadModelCatalog().then(() => api('/api/decision_model')).then(j => {
+    const c = j.config || {}, live = j.live || {};
+    const el = document.getElementById('dm-live');
+    if (el) el.textContent = j.agent_online
+      ? ('当前在线模型：' + (live.model || '?') +
+         '（下限 ' + (live.token_floor || 0) + ' / 上限 ' +
+         (live.token_ceiling || '不封顶') + '）')
+      : 'agent 不在线——已保存的选择将在下次启动时生效（可到下方直接启动 agent）';
+    const selP = document.getElementById('dm-provider');
+    if (selP && MODEL_CATALOG) {
+      selP.innerHTML = Object.keys(MODEL_CATALOG).map(p =>
+        '<option value="' + p + '">' + p + '</option>').join('');
+      if (c.decision_provider) selP.value = c.decision_provider;
+    }
+    updateDmModels();
+    if (c.decision_model)
+      document.getElementById('dm-model').value = c.decision_model;
+    if (c.decision_token_floor)
+      document.getElementById('dm-floor').value = c.decision_token_floor;
+    if (c.decision_token_ceiling)
+      document.getElementById('dm-ceiling').value = c.decision_token_ceiling;
+  }).catch(() => {});
+}
+function saveDecisionModel() {
+  const res = document.getElementById('dm-result');
+  const body = {
+    provider: document.getElementById('dm-provider').value,
+    model: document.getElementById('dm-model').value.trim(),
+    token_floor: Number(document.getElementById('dm-floor').value || 0),
+    token_ceiling: Number(document.getElementById('dm-ceiling').value || 0),
+  };
+  if (!body.model) {
+    if (res) res.textContent = '模型名不能为空';
+    return;
+  }
+  if (res) { res.textContent = '切换中…'; res.className = 'aside-result'; }
+  api('/api/decision_model', {method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)})
+    .then(j => {
+      if (res) {
+        res.textContent = j.applied
+          ? ('已热切换 ✓ 当前：' + ((j.live || {}).model || ''))
+          : (j.note || '已保存');
+        res.className = 'aside-result ' + (j.applied ? 'ok' : '');
+      }
+      loadDecisionModel();
+    }).catch(e => {
+      if (res) { res.textContent = '失败：' + e.message;
+                 res.className = 'aside-result err'; }
+    });
+}
+
+// 手动刷新网关：只重载网关代码，不影响 agent（进程不动）
+function gatewayReload() {
+  toast('正在刷新网关…');
+  api('/api/gateway/reload', {method: 'POST'}).then(j => {
+    if (j.ok) {
+      toast(j.reloaded ? '网关已刷新（agent 不受影响）'
+                       : '网关刷新完成', 'ok');
+      if (j.changed) console.log('变更文件:', j.changed);
+    } else {
+      toast('刷新失败，保持旧网关服务：' + (j.error || '未知错误'), 'err');
+    }
+  }).catch(e => toast(e.message, 'err'));
+}
+
+let GROUPS = [], LEVELS = {};
+function loadGroups() {
+  api('/api/groups').then(j => {
+    GROUPS = j.groups; LEVELS = j.levels;
+    let h = '<div class="card" style="flex:1;min-height:0">' +
+      '<h2>群聊热情度 <span class="badge coral">' + GROUPS.length + ' 个群</span></h2>' +
+      '<p class="dim" style="margin:0 0 14px">改动写入对应会话的人格卡，下一次决策即生效，无需重启。</p>' +
+      '<div class="cfg-scroll">';
+    if (!GROUPS.length) {
+      h += '<div class="empty">暂无配置的群聊</div>';
+    } else {
+      h += '<div class="group-list">';
+      for (const g of GROUPS) {
+        let opts = '';
+        for (const [k, v] of Object.entries(LEVELS))
+          opts += '<option value="' + k + '"' +
+                  (g.level === k ? ' selected' : '') + '>' +
+                  v.label + '（' + v.desc + '）</option>';
+        const key = encodeURIComponent(g.session);
+        h += '<div class="group-card">' +
+             '<div class="gc-name">' + esc(g.session) + '</div>' +
+             '<div class="field"><label>热情度</label>' +
+             '<select id="lv-' + key + '" class="gc-select">' + opts + '</select></div>' +
+             '<div class="field gc-extra"><label>补充规则</label>' +
+             '<input id="ex-' + key + '" type="text" value="' +
+             (g.extra_rule || '').replace(/"/g, '&quot;') +
+             '" placeholder="选填，如：少发表情包"/></div>' +
+             '<div class="gc-save"><button class="btn sm" data-sess="' + key +
+             '" onclick="setLevel(decodeURIComponent(this.dataset.sess))">保存</button></div>' +
+             '</div>';
+      }
+      h += '</div>';
+    }
+    h += '</div></div>';
+    document.getElementById('sub-config-groups').innerHTML = h;
+  });
+}
+function setLevel(session) {
+  const key = encodeURIComponent(session);
+  const level = document.getElementById('lv-' + key).value;
+  const extra = document.getElementById('ex-' + key).value;
+  fetch('/api/groups', {method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({session, level, extra_rule: extra})})
+    .then(r => r.json()).then(j => {
+      if (!j.ok) { toast(j.error || '保存失败', 'err'); return; }
+      toast('已保存 → ' + (j.path || '') + '（下次决策生效）', 'ok');
+      loadGroups();
+    }).catch(e => toast(e.message, 'err'));
+}
+
+// ------------------------------------------------------------- 会话模型（每会话决策 provider/选项）
+let SM_DATA = null;   // {sessions, configs, available}
+function loadSessionModel() {
+  loadModelCatalog().then(() => api('/api/session_config')).then(j => {
+    SM_DATA = j;
+    const list = document.getElementById('sessionmodel-list');
+    if (!j.sessions.length) {
+      list.innerHTML = '<div class="empty">暂无会话（agent 尚未同步过消息）</div>';
+      return;
+    }
+    const provOpts = Object.keys(MODEL_CATALOG || {}).map(p =>
+      '<option value="' + p + '">' + p + '</option>').join('');
+    let h = '<div style="display:flex;flex-direction:column;gap:10px">';
+    for (const s of j.sessions) {
+      const cfg = j.configs[s] || {};
+      const key = encodeURIComponent(s);
+      const prov = cfg.provider || '';
+      const model = cfg.model || '';
+      const mem = cfg.include_memory !== false;
+      const hist = cfg.include_history !== false;
+      const goal = cfg.goal || '';
+      let replyPolicy = 'normal';
+      if (cfg.no_reply) replyPolicy = 'no_reply';
+      else if (cfg.low_initiative) replyPolicy = 'low_initiative';
+      else if (cfg.mention_only) replyPolicy = 'mention_only';
+      const modelOpts = (prov && MODEL_CATALOG && MODEL_CATALOG[prov])
+        ? MODEL_CATALOG[prov].map(m =>
+            '<option value="' + m + '"' + (m === model ? ' selected' : '') +
+            '>' + m + '</option>').join('')
+        : '';
+      h += '<div style="border:1px solid var(--border-light);border-radius:var(--r-sm);' +
+           'padding:10px">' +
+           '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">' +
+           '<b>' + esc(s) + '</b>' +
+           (prov ? '<span class="badge" style="background:var(--pale-blue);color:var(--ink)">' +
+                   esc(prov) + ' / ' + esc(model) + '</span>' : '') +
+           (replyPolicy === 'no_reply' ? '<span class="badge red">禁言</span>' :
+            replyPolicy === 'mention_only' ? '<span class="badge orange">仅@回</span>' :
+            replyPolicy === 'low_initiative' ? '<span class="badge blue">少主动</span>' :
+            '<span class="badge green">正常回复</span>') +
+           '<span class="dim" style="font-size:12px">（空 = 跟随全局）</span></div>' +
+           '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+           '<select id="sp-' + key + '" class="ipt" style="width:130px" ' +
+           'onchange="smModels(\'' + key + '\')">' +
+           '<option value="">跟随全局</option>' + provOpts + '</select>' +
+           '<select id="sm-' + key + '" class="ipt" style="width:220px">' +
+           '<option value="">（未选）</option>' + modelOpts + '</select>' +
+           '<label style="font-size:12px;color:var(--muted)">' +
+           '<input type="checkbox" id="smem-' + key + '"' + (mem ? ' checked' : '') + '> 带记忆</label>' +
+           '<label style="font-size:12px;color:var(--muted)">' +
+           '<input type="checkbox" id="shist-' + key + '"' + (hist ? ' checked' : '') + '> 带历史</label>' +
+           '<label style="font-size:12px;color:var(--muted);margin-left:6px">策略:' +
+           '<select id="spol-' + key + '" class="ipt" style="width:110px;margin-left:4px;padding:2px 6px;height:26px">' +
+           '<option value="normal"' + (replyPolicy === 'normal' ? ' selected' : '') + '>正常回复</option>' +
+           '<option value="low_initiative"' + (replyPolicy === 'low_initiative' ? ' selected' : '') + '>少主动</option>' +
+           '<option value="mention_only"' + (replyPolicy === 'mention_only' ? ' selected' : '') + '>仅@回复</option>' +
+           '<option value="no_reply"' + (replyPolicy === 'no_reply' ? ' selected' : '') + '>禁言(不回)</option>' +
+           '</select></label>' +
+           '</div>' +
+           '<div style="margin-top:6px;display:flex;gap:8px">' +
+           '<input id="sgoal-' + key + '" class="ipt" style="flex:1" placeholder="本群目标（可选，注入【本群目标】块）" value="' +
+           esc(goal).replace(/"/g, '&quot;') + '"/>' +
+           '<button class="btn sm" data-sess="' + key + '" ' +
+           'onclick="saveSessionModel(decodeURIComponent(this.dataset.sess))">保存</button>' +
+           '<button class="btn sm" style="background:var(--stone)" data-sess="' + key + '" ' +
+           'onclick="clearSessionModel(decodeURIComponent(this.dataset.sess))">清除</button>' +
+           '</div></div>';
+    }
+    h += '</div>';
+    list.innerHTML = h;
+  }).catch(e => toast(e.message, 'err'));
+}
+function smModels(key) {
+  const prov = document.getElementById('sp-' + key).value;
+  const sel = document.getElementById('sm-' + key);
+  const avail = (MODEL_CATALOG && MODEL_CATALOG[prov]) || [];
+  sel.innerHTML = '<option value="">（未选）</option>' +
+    avail.map(m => '<option value="' + m + '">' + m + '</option>').join('');
+}
+function saveSessionModel(session) {
+  const key = encodeURIComponent(session);
+  const provider = document.getElementById('sp-' + key).value;
+  const model = document.getElementById('sm-' + key).value;
+  const include_memory = document.getElementById('smem-' + key).checked;
+  const include_history = document.getElementById('shist-' + key).checked;
+  const pol = document.getElementById('spol-' + key) ? document.getElementById('spol-' + key).value : 'normal';
+  const goal = document.getElementById('sgoal-' + key).value;
+  const config = {include_memory, include_history, goal};
+  if (provider) { config.provider = provider; config.model = model; }
+  if (pol === 'no_reply') { config.no_reply = true; config.mention_only = true; }
+  else if (pol === 'low_initiative') { config.low_initiative = true; config.mention_only = false; config.no_reply = false; }
+  else if (pol === 'mention_only') { config.mention_only = true; config.no_reply = false; }
+  else { config.mention_only = false; config.no_reply = false; config.low_initiative = false; }
+  fetch('/api/session_config', {method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({session, config})})
+    .then(r => r.json()).then(j => {
+      if (!j.ok) return toast(j.error || '保存失败', 'err');
+      toast('已保存 ' + session + ' 的会话配置');
+      loadSessionModel();
+    }).catch(e => toast(e.message, 'err'));
+}
+function clearSessionModel(session) {
+  fetch('/api/session_config', {method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({session, config: {}})})
+    .then(r => r.json()).then(j => {
+      if (!j.ok) return toast(j.error || '清除失败', 'err');
+      toast('已清除 ' + session + ' 的会话配置（跟随全局）');
+      loadSessionModel();
+    }).catch(e => toast(e.message, 'err'));
+}
+
+function loadFiles(which) {
+  api('/api/files?dir=' + which).then(j => {
+    const sb = document.getElementById('filelist');
+    sb.innerHTML = '';
+    for (const f of j.files) {
+      const d = document.createElement('div');
+      d.className = 'f' + (f.path === curPath ? ' active' : '');
+      const ord = f.order ? ('#' + f.order + ' ') : '';
+      d.innerHTML = '<span class="tag ' + f.group + '">' + f.group +
+                    '</span>' + ord + esc(f.name);
+      d.onclick = () => openFile(f.path);
+      sb.appendChild(d);
+    }
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function openFile(path) {
+  if (dirty && !confirm('当前文件有未保存修改，确定切换？')) return;
+  api('/api/file?path=' + encodeURIComponent(path)).then(j => {
+    curPath = path;
+    savedContent = j.content;
+    document.getElementById('ta').value = j.content;
+    document.getElementById('cur').textContent = path;
+    markDirty();
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function saveFile() {
+  if (!curPath) return;
+  api('/api/file?path=' + encodeURIComponent(curPath), {
+    method: 'PUT', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({content: document.getElementById('ta').value})
+  }).then(() => {
+    savedContent = document.getElementById('ta').value;
+    markDirty();
+    flash('已保存（热生效）');
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function flash(t) {
+  const m = document.getElementById('msg');
+  m.textContent = t;
+  setTimeout(() => m.textContent = '', 2000);
+}
+
+// ---- 人格卡编辑器(P 版, 独立 id 避免与 Prompt 编辑器冲突) ----
+let curPathP = null, savedContentP = "", dirtyP = false;
+function loadFilesP() {
+  api('/api/files?dir=personas').then(j => {
+    const sb = document.getElementById('filelist-p');
+    sb.innerHTML = '';
+    for (const f of j.files) {
+      const d = document.createElement('div');
+      d.className = 'f' + (f.path === curPathP ? ' active' : '');
+      const ord = f.order ? ('#' + f.order + ' ') : '';
+      d.innerHTML = '<span class="tag ' + f.group + '">' + f.group +
+                    '</span>' + ord + esc(f.name);
+      d.onclick = () => openFileP(f.path);
+      sb.appendChild(d);
+    }
+  }).catch(e => toast(e.message, 'err'));
+}
+function openFileP(path) {
+  if (dirtyP && !confirm('当前文件有未保存修改，确定切换？')) return;
+  api('/api/file?path=' + encodeURIComponent(path)).then(j => {
+    curPathP = path;
+    savedContentP = j.content;
+    document.getElementById('ta-p').value = j.content;
+    document.getElementById('cur-p').textContent = path;
+    markDirtyP();
+  }).catch(e => toast(e.message, 'err'));
+}
+function saveFileP() {
+  if (!curPathP) return;
+  api('/api/file?path=' + encodeURIComponent(curPathP), {
+    method: 'PUT', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({content: document.getElementById('ta-p').value})
+  }).then(() => {
+    savedContentP = document.getElementById('ta-p').value;
+    markDirtyP();
+    const m = document.getElementById('msg-p');
+    if (m) { m.textContent = '已保存（热生效）';
+             setTimeout(() => m.textContent = '', 2000); }
+  }).catch(e => toast(e.message, 'err'));
+}
+function markDirtyP() {
+  const ta = document.getElementById('ta-p');
+  if (!ta) return;
+  dirtyP = ta.value !== savedContentP;
+  const d = document.getElementById('dirty-p');
+  if (d) d.style.display = dirtyP ? 'inline' : 'none';
+}
+
+const RUNTIME_SCHEMA = [
+  ['max_concurrent_decisions', 'int', '最大并发决策数'],
+  ['media_convert_concurrency', 'int', '媒体转换并发数'],
+  ['history_size', 'int', '历史消息条数'],
+  ['sweep_interval', 'interval', '首页扫描间隔（秒）'],
+  ['notify_interval', 'interval', '通知轮询间隔（秒）'],
+  ['paused', 'bool', '暂停（只接收不操作）'],
+  ['muted_until', 'float', '静音截止（时间戳）'],
+  ['owner', 'str', '主人'],
+  ['owner_nick', 'str', '主人昵称'],
+  ['action_max_attempts', 'int', '行动最大尝试次数'],
+  ['task_retention_days', 'int', '任务保留天数'],
+  ['tool_model', 'str', '工具层模型'],
+  ['link_crawl_max_chars', 'int', '链接抓取最大字符数'],
+  ['prompt_attach_images_max', 'int', 'Prompt 图片附加最大数'],
+  ['reply_max_age_h', 'float', '回复消息最大时效（小时）'],
+  ['silent_mode', 'bool', '全局静默模式（只回@）'],
+];
+
+function loadRuntime() {
+  api('/api/runtime').then(j => {
+    const p = document.getElementById('sub-config-runtime');
+    let h = '<div class="card" style="flex:1"><h2>运行配置 <span class="badge coral">热生效</span></h2>' +
+            '<div class="scroll tall" style="min-height:0"><div class="cfg-grid">';
+    for (const [k, t, cn] of RUNTIME_SCHEMA) {
+      const v = j.config[k];
+      h += '<div class="cfg-item">' +
+           '<div class="cfg-label">' + esc(cn || k) +
+           '<span class="dim" style="font-size:10px;display:block">' + esc(k) + '</span></div>';
+      if (t === 'bool')
+        h += '<input type="checkbox" id="rt_' + k + '"' +
+             (v ? ' checked' : '') + ' style="width:18px;height:18px">';
+      else if (t === 'interval')
+        h += '<div class="cfg-interval">' +
+             '<input type="number" id="rt_' + k + '_0" value="' + (v ? v[0] : '') + '">' +
+             '<span class="dim">~</span>' +
+             '<input type="number" id="rt_' + k + '_1" value="' + (v ? v[1] : '') + '">' +
+             '</div>';
+      else if (t === 'str')
+        h += '<input type="text" id="rt_' + k + '" value="' +
+             esc(v ?? '') + '">';
+      else
+        h += '<input type="number" id="rt_' + k + '" value="' +
+             (v ?? '') + '">';
+      h += '</div>';
+    }
+    h += '</div></div><div style="margin-top:16px">' +
+         '<button class="btn" onclick="saveRuntime()">保存</button>' +
+         ' <span id="rt_msg"></span></div></div>';
+    p.innerHTML = h;
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function saveRuntime() {
+  const body = {};
+  for (const [k, t] of RUNTIME_SCHEMA) {
+    if (t === 'bool')
+      body[k] = document.getElementById('rt_' + k).checked;
+    else if (t === 'interval')
+      body[k] = [Number(document.getElementById('rt_' + k + '_0').value),
+                 Number(document.getElementById('rt_' + k + '_1').value)];
+    else if (t === 'str')
+      body[k] = document.getElementById('rt_' + k).value;
+    else
+      body[k] = Number(document.getElementById('rt_' + k).value);
+  }
+  api('/api/runtime', {method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  }).then(() => document.getElementById('rt_msg').textContent = '已保存')
+    .catch(e => toast(e.message, 'err'));
+}
+
+function loadEnv() {
+  api('/api/env').then(j => {
+    const p = document.getElementById('sub-config-env');
+    let h = '<div class="card" style="flex:1"><h2>密钥 <span class="badge coral">脱敏</span></h2>' +
+            '<p class="dim" style="margin:0 0 14px">workspace/.env，只落本机文件，编辑即生效。</p>' +
+            '<div class="scroll tall" style="min-height:0"><div class="env-list">';
+    for (const item of j.keys)
+      h += '<div class="env-row">' +
+           '<div class="env-key">' + esc(item.key) + '</div>' +
+           '<div class="env-masked"><span class="env-dot"></span><span class="env-dot"></span><span class="env-dot"></span>' +
+           '<span class="dim">' + esc(item.masked) + '</span></div>' +
+           '<input type="text" data-envkey="' + esc(item.key) +
+           '" placeholder="新值（留空=不变）"/>' +
+           '<button class="btn sm ghost" data-envdel="' + esc(item.key) +
+           '" onclick="delEnv(this.dataset.envdel)">删除</button></div>';
+    h += '<div class="env-row env-new">' +
+         '<input type="text" id="env_newkey" placeholder="NEW_KEY"/>' +
+         '<input type="text" id="env_newval" placeholder="新值"/>' +
+         '</div>';
+    h += '</div></div><div style="margin-top:16px">' +
+         '<button class="btn" onclick="saveEnv()">保存</button>' +
+         ' <span id="env_msg"></span>' +
+         ' <span class="dim" style="font-size:12px">留空=保持不变；点「删除」移除该密钥</span></div></div>';
+    p.innerHTML = h;
+  }).catch(e => toast(e.message, 'err'));
+}
+
+function delEnv(key) {
+  if (!confirm('确认删除密钥 ' + key + ' ？删除后 agent 需重启才真正失效。')) return;
+  api('/api/env', {method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({[key]: null})
+  }).then(() => loadEnv()).catch(e => toast(e.message, 'err'));
+}
+
+function saveEnv() {
+  const body = {};
+  for (const inp of document.querySelectorAll('[data-envkey]'))
+    if (inp.value) body[inp.dataset.envkey] = inp.value;
+  const nk = document.getElementById('env_newkey').value.trim();
+  const nv = document.getElementById('env_newval').value;
+  if (nk && nv) body[nk] = nv;
+  api('/api/env', {method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  }).then(() => { loadEnv(); }).catch(e => toast(e.message, 'err'));
+}
+
+function loadStatus() {
+  api('/api/status').then(j => {
+    const p = document.getElementById('sub-live-status');
+    let wmHtml = '<div class="empty">暂无水位数据</div>';
+    if (j.watermarks && Object.keys(j.watermarks).length) {
+      wmHtml = '<table><tr><th>会话</th><th>已决策到（最新消息号）</th></tr>';
+      for (const [sess, seq] of Object.entries(j.watermarks))
+        wmHtml += '<tr><td>' + esc(sess) + '</td><td>' + seq + '</td></tr>';
+      wmHtml += '</table>';
+    }
+    let h = '<div class="grid2">' +
+            '<div class="card"><h2>时序队列（出队顺序）</h2>' +
+            '<div class="scroll tall">' + queueTable(j.queue) + '</div></div>' +
+            '<div class="card"><h2>水位（已决策到的最新消息号）</h2>' +
+            '<div class="scroll tall">' + wmHtml + '</div></div>' +
+            '</div>';
+    h += '<div class="card" style="margin-top:16px"><h2>任务台账（tasks/）</h2>' +
+         '<div class="scroll tall">';
+    if (!j.tasks.length) h += '<p class="dim">暂无数据</p>';
+    else {
+      const ST_CN = {running: '执行中', pending: '排队中', done: '已完成',
+                     failed: '失败', completed: '已完成', started: '执行中'};
+      h += '<table><tr><th>日期</th><th>任务编号</th><th>会话</th>' +
+           '<th>描述</th><th>状态</th></tr>';
+      for (const t of j.tasks)
+        h += '<tr><td>' + esc(t.date) + '</td><td>' + esc(t.task_id) +
+             '</td><td>' + esc(t.session) + '</td><td>' + esc(t.desc) +
+             '</td><td>' + esc(ST_CN[t.status] || t.status) + '</td></tr>';
+      h += '</table>';
+    }
+    h += '</div></div>';
+    p.innerHTML = h;
+  }).catch(e => toast(e.message, 'err'));
+}
+
+// ============================================================= 实况页
+// 时序队列 / 正在执行 / Proxy 流水网格 / 事件直译+原文
+let FLOW_SEL = null;          // 选中的流水事件下标
+let FLOW_EVENTS = [];         // 缓存当前流水事件列表
+
+function queueTable(queue) {
+  if (!queue || !queue.length) return '<div class="empty">队列为空，无待办</div>';
+  let h = '';
+  for (const e of queue) {
+    const ts = e.ts ? new Date(e.ts * 1000).toLocaleTimeString() : '-';
+    const kind = e.kind === 'action' ? '行动' : '通知';
+    h += '<div class="q-item" onclick="selectQueueEntry(' + e.order + ')">' +
+         '<span class="flow-chip ' + (e.kind === 'action' ? 'ev-route' : 'ev-unknown') + '">' +
+         kind + '</span>' +
+         '<span class="flow-sess">' + esc(e.session) + '</span>' +
+         (e.mention ? '<span title="@我">⚠️</span>' : '') +
+         '<span class="dim" style="font-size:11px">' + ts + '</span></div>';
+  }
+  return h;
+}
+
+// 正在执行的时序：高亮队列对应条目 + 展示其内部原子操作
+// elId/tagId 可覆盖：总览页（控制台）与实况页各用一套容器
+function renderCurrent(cur, ops, elId = 'live-current', tagId = 'live-current-tag') {
+  const el = document.getElementById(elId);
+  const tag = document.getElementById(tagId);
+  if (!cur) {
+    tag.textContent = '无';
+    tag.className = 'badge';
+    el.innerHTML = '<div class="exec-empty">当前没有正在执行的时序</div>';
+    return;
+  }
+  tag.textContent = cur.session;
+  tag.className = 'badge green';
+  let h = '<div class="q-item exec">' +
+          '<span class="flow-chip ' + (cur.kind === 'action' ? 'ev-route' : 'ev-unknown') + '">' +
+          (cur.kind === 'action' ? '行动' : '通知') + '</span>' +
+          '<span class="flow-sess">' + esc(cur.session) + '</span>' +
+          (cur.mention ? '<span>⚠️</span>' : '') +
+          '<span class="dim" style="font-size:11px">' +
+          new Date(cur.ts * 1000).toLocaleTimeString() + '</span></div>';
+  if (cur.payload) {
+    h += '<details style="margin:6px 0"><summary class="dim" style="font-size:12px">' +
+         '载荷（' + cur.payload.length + ' 字符）</summary>' +
+         '<pre class="raw-pre">' + esc(cur.payload) + '</pre></details>';
+  }
+  h += '<div class="dim" style="font-size:11px;letter-spacing:.1em;' +
+       'margin:10px 0 4px">本时序内部的原子操作（按时间，最新在下）</div>';
+  if (!ops || !ops.length) {
+    h += '<div class="exec-empty">窗口内无原子操作（可能刚启动或操作极快）</div>';
+  } else {
+    h += ops.slice(0, 80).map(renderOp).join('');
+  }
+  el.innerHTML = h;
+}
+
+// 原子操作中文翻译表
+const OP_CN = {
+  tap: '点击', swipe: '滑动', back: '返回', input_text: '输入文本',
+  clear_text: '清空输入', double_tap: '双击', long_press: '长按',
+  open_wechat: '打开微信', other: '其他操作',
+};
+const OP_ARG_CN = {
+  x: 'x', y: 'y', rect: '区域', direction: '方向', text: '文本',
+  duration_ms: '时长(ms)', dwell_ms: '按住(ms)',
+};
+
+function renderOp(o) {
+  const ts = new Date(o.ts * 1000).toLocaleTimeString();
+  const name = o.op || 'other';
+  const cls = 'op-' + (name in OP_CN ? name : 'other');
+  const cn = OP_CN[name] || name;
+  // 参数中文翻译：rect→区域，text→文本 等
+  const parts = Object.entries(o)
+    .filter(([k]) => !['ts', 'op'].includes(k))
+    .map(([k, v]) => {
+      const kk = OP_ARG_CN[k] || k;
+      if (k === 'text' && String(v).length > 28)
+        v = String(v).slice(0, 28) + '…';
+      return '<span class="op-arg"><b>' + esc(kk) + '</b>=' +
+             '<span class="op-val">' + esc(String(v)) + '</span></span>';
+    });
+  return '<div class="op-row" title="' + escAttr(ts) + '">' +
+         '<span class="op-chip ' + cls + '">' + esc(cn) + '</span>' +
+         '<span class="dim" style="font-size:11px">' + ts + '</span>' +
+         '<span class="op-meta">' + (parts.length ? parts.join(' ') : '') +
+         '</span></div>';
+}
+
+// ------------------------------------------------------------- 加载
+function loadLive() {
+  Promise.all([
+    api('/api/status').catch(() => null),
+    api('/api/events?n=120').catch(() => null),
+    api('/api/ops?n=300').catch(() => null),
+  ]).then(([st, ev, ops]) => {
+    const q = (st && st.queue) || [];
+    const cur = (st && st.current) || null;
+    document.getElementById('live-evcount').textContent =
+      (ev && ev.events ? ev.events.length : 0) + ' 条';
+    // 缓存命中统计徽章（决策层 cache_stats.json，由 proxy 每次决策累加）
+    const cache = (st && st.cache) || {};
+    const cEl = document.getElementById('live-cache');
+    if (cEl) {
+      if (cache && cache.count) {
+        const rate = cache.prompt_tokens
+          ? Math.round(cache.cached_tokens / cache.prompt_tokens * 100) : 0;
+        cEl.textContent = '缓存 ' + rate + '% · ' + cache.count + ' 次';
+        cEl.className = 'badge ' + (rate >= 50 ? 'green' : '');
+        cEl.title = '累计输入 ' + cache.prompt_tokens + ' token，缓存命中 ' +
+                    cache.cached_tokens + ' token';
+      } else {
+        cEl.textContent = '缓存 -';
+        cEl.className = 'badge';
+      }
+    }
+    // 水位：已决策到的最新消息号
+    const wmEl = document.getElementById('live-wm');
+    if (wmEl) {
+      const wm = (st && st.watermarks) || {};
+      const keys = Object.keys(wm);
+      if (!keys.length) {
+        wmEl.innerHTML = '<div class="empty">暂无水位数据</div>';
+      } else {
+        wmEl.innerHTML = keys.map(sess =>
+          '<div class="op-row" style="justify-content:space-between">' +
+          '<span class="flow-sess" style="max-width:none">' + esc(sess) + '</span>' +
+          '<span class="op-val">' + wm[sess] + '</span></div>').join('');
+      }
+    }
+    // 原子操作按当前执行条目的 ts 窗口过滤（ts-90s ~ 现在）
+    let winOps = [];
+    if (ops && ops.ops) {
+      if (cur && cur.ts) {
+        const t0 = cur.ts - 90;
+        winOps = ops.ops.filter(o => o.ts >= t0);
+      } else {
+        winOps = ops.ops.slice(0, 30);
+      }
+    }
+    renderCurrent(cur, winOps);
+    // Proxy 流水：六行泳道（左早右新）
+    const evs = (ev && ev.events) || [];
+    FLOW_EVENTS = evs;
+    const flowEl = document.getElementById('live-flow');
+    // 用户正在阅读详情（详情区在滚动或 hover 中）→ 本轮只更新流水线，
+    // 不重建详情（防闪回打断阅读）
+    const detailEl = document.getElementById('live-detail-raw');
+    const detailHover = detailEl && detailEl.matches(':hover');
+    const detailScrolled = detailEl && detailEl.scrollTop > 0;
+    const freeze = detailHover || detailScrolled;
+    if (!evs.length) {
+      flowEl.innerHTML = '<div class="empty">暂无决策事件</div>';
+    } else {
+      flowEl.innerHTML = renderSwim(evs);
+      if (FLOW_SEL === null || FLOW_SEL >= evs.length) FLOW_SEL = 0;
+      if (FLOW_SEL < evs.length && !freeze) selectFlow(FLOW_SEL);
+      else renderEventDetail(evs[FLOW_SEL]);
+    }
+    renderTools(evs);
+  }).catch(e => toast(e.message, 'err'));
+}
+
+// ------------------------------------------------------------- 工具流水三竖列
+// task / websearch / memory 三列；悬停显示悬浮详情（调用参数 + 结果）
+function renderTools(evs) {
+  const cols = {task: [], websearch: [], memory: []};
+  for (const e of evs) {
+    if (e.type === 'task_start' || e.type === 'task_done') {
+      cols.task.push({kind: 'task', ev: e});
+    } else if (e.type === 'tool_call' || e.type === 'tool_result') {
+      const t = e.tool || '';
+      if (t === 'websearch') cols.websearch.push({kind: 'websearch', ev: e});
+      else if (t === 'memory') cols.memory.push({kind: 'memory', ev: e});
+    } else if (e.type === 'search_done') {
+      cols.websearch.push({kind: 'websearch', ev: e});
+    }
+  }
+  const counts = {
+    task: cols.task.length,
+    websearch: cols.websearch.length,
+    memory: cols.memory.length,
+  };
+  const nEl = {
+    task: document.getElementById('tool-task-n'),
+    websearch: document.getElementById('tool-web-n'),
+    memory: document.getElementById('tool-mem-n'),
+  };
+  if (nEl.task) nEl.task.textContent = 'task ' + counts.task;
+  if (nEl.websearch) nEl.websearch.textContent = 'websearch ' + counts.websearch;
+  if (nEl.memory) nEl.memory.textContent = 'memory ' + counts.memory;
+  const root = document.getElementById('tool-cols');
+  if (!root) return;
+  root.innerHTML =
+    toolCol('task', '🧩 任务 (task)', cols.task) +
+    toolCol('websearch', '🔍 搜索 (websearch)', cols.websearch) +
+    toolCol('memory', '🧠 记忆 (memory)', cols.memory);
+}
+
+function toolCol(cls, title, items) {
+  let body = '';
+  if (!items.length) {
+    body = '<div class="exec-empty">暂无记录</div>';
+  } else {
+    // 按时间升序（旧→新），滚动到底是最新；最多显示 80 条
+    const sorted = items.slice().sort((a, b) => (a.ev.ts || 0) - (b.ev.ts || 0));
+    body = sorted.slice(-80).map(it => toolItem(it)).join('');
+  }
+  return '<div class="tool-col ' + cls + '">' +
+         '<div class="tool-col-head">' + title + '</div>' +
+         '<div class="tool-col-body">' + body + '</div></div>';
+}
+
+function toolItem(it) {
+  const e = it.ev;
+  const ts = e.ts ? new Date(e.ts * 1000).toLocaleString() : '-';
+  const sess = e.session ? ' · ' + e.session : '';
+  let op, status = '';
+  if (it.kind === 'task') {
+    op = e.type === 'task_start' ? '委派 ' : '完成 ';
+    op += e.desc || e.task_id || '';
+    status = e.type === 'task_done' ? (e.ok === false ? '失败' : '完成')
+                                    : '进行中';
+  } else if (it.kind === 'websearch') {
+    op = (e.type === 'tool_result' ? '结果 ' : '搜索 ') + (e.op || e.query || '');
+    status = e.type === 'tool_result' ? (e.ok === false ? '失败' : '完成') : '进行中';
+  } else {
+    op = (e.type === 'tool_result' ? '结果 ' : '记忆 ') + (e.op || '');
+    status = e.type === 'tool_result' ? '完成' : '调用';
+  }
+  const stCls = status === '失败' ? 'ti-fail'
+              : (status === '进行中' ? 'ti-run' : 'ti-ok');
+  // 摘要行: 操作 + 状态; 第二行: 会话 + 时间
+  return '<button class="tool-item" data-kind="' + it.kind + '" data-i="0" ' +
+         'onclick="event.stopPropagation()" ' +
+         'onmouseenter="showToolPop(this,' + JSON.stringify(it.kind) + ',' +
+         JSON.stringify(it.ev).replace(/"/g, '&quot;') + ')" ' +
+         'onmouseleave="hideToolPop(this)">' +
+         '<div class="ti-line1"><span class="ti-op">' + esc(op) + '</span>' +
+         '<span class="ti-status ' + stCls + '">' + status + '</span></div>' +
+         '<div class="ti-line2"><span class="ti-sess">' + esc(sess) +
+         '</span><span class="ti-ts">' + ts + '</span></div></button>';
+}
+
+function showToolPop(el, kind, ev) {
+  hideToolPopAll();
+  const pop = document.createElement('div');
+  pop.className = 'tool-pop';
+  const kindCn = {task: '任务', websearch: '网络搜索', memory: '记忆'};
+  const typeCn = {task_start: '委派', task_done: '完成', tool_call: '调用',
+                  tool_result: '结果', search_done: '搜索结果'};
+  let kv = '';
+  for (const k of Object.keys(ev)) {
+    if (['ts', 'type'].includes(k)) continue;
+    const v = ev[k];
+    if (v === undefined || v === null || v === '') continue;
+    if (k === 'result' || k === 'error' || k === 'ts') continue; // 特殊区
+    let vs = typeof v === 'object' ? JSON.stringify(v) : String(v);
+    if (vs.length > 260) vs = vs.slice(0, 260) + '…';
+    const keyCn = {session: '会话', tool: '工具', op: '操作', query: '查询',
+                   desc: '描述', ok: '是否成功', error: '错误',
+                   result: '结果', elapsed_ms: '耗时', task_id: '任务ID',
+                   ref: '引用', attrs: '参数', scope: '范围',
+                   round: '轮次', new_messages: '新消息数', trigger: '触发',
+                   blocks: '动作块', deliveries: '投递', status: '状态',
+                   task_id: '任务ID', workdir: '工作目录'}[k] || k;
+    if (k === 'elapsed_ms') vs = vs + ' ms';
+    kv += '<div class="pop-kv"><b>' + esc(keyCn) + '</b>：' + esc(vs) + '</div>';
+  }
+  let resultHtml = '';
+  const result = ev.result || (ev.type === 'search_done' ? ev.results : '');
+  if (result) {
+    const rs = typeof result === 'object' ? JSON.stringify(result, null, 1)
+                                          : String(result);
+    resultHtml = '<div class="pop-result">' + esc(rs) + '</div>';
+  } else if (ev.error) {
+    resultHtml = '<div class="pop-result" style="color:var(--coral)">' +
+                 esc(ev.error) + '</div>';
+  }
+  // 完整时间
+  const fullTs = ev.ts ? new Date(ev.ts * 1000).toLocaleString() : '';
+  pop.innerHTML = '<div class="pop-head">' +
+    '<span>' + esc(kindCn[kind] || '工具') + ' · ' +
+    esc(typeCn[ev.type] || ev.type) + '</span>' +
+    '<span class="pop-close" onclick="hideToolPopAll()">✕</span></div>' +
+    (fullTs ? '<div class="pop-ts">' + esc(fullTs) + '</div>' : '') +
+    kv + resultHtml;
+  document.body.appendChild(pop);
+  // 视口定位：条目右侧，右侧不够放左侧，并防止超出视口
+  const r = el.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = r.right + 8;
+  if (left + pw > window.innerWidth - 8) left = r.left - pw - 8;
+  if (left < 8) left = 8;
+  let top = r.top;
+  if (top + ph > window.innerHeight - 8) top = Math.max(8, window.innerHeight - ph - 8);
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+  // 鼠标移到 pop 上不清除；离开 pop 或条目时延迟移除
+  pop.addEventListener('mouseenter', () => { if (el._popTimer) clearTimeout(el._popTimer); });
+  pop.addEventListener('mouseleave', () => {
+    if (el._popTimer) clearTimeout(el._popTimer);
+    el._popTimer = setTimeout(() => { if (pop.parentNode) pop.remove(); }, 250);
+  });
+}
+
+function hideToolPop(el) {
+  // pop 挂 body 下：延迟移除，期间若鼠标回到条目则取消
+  if (el._popTimer) clearTimeout(el._popTimer);
+  el._popTimer = setTimeout(() => {
+    document.querySelectorAll('.tool-pop').forEach(p => p.remove());
+    el._popTimer = null;
+  }, 250);
+}
+function hideToolPopAll() {
+  document.querySelectorAll('.tool-pop').forEach(p => p.remove());
+}
+
+// 泳道：六行，每行一个事件类型；行头在左，色块从左(早)到右(最新)
+const FLOW_LANES = [
+  {name: '决策开始', types: ['decision_start'], icon: '▶'},
+  {name: 'Prompt',   types: ['prompt'],          icon: '✎'},
+  {name: '模型输出', types: ['llm_output'],      icon: '●'},
+  {name: '路由发送', types: ['route'],           icon: '➤'},
+  {name: '决策结束', types: ['decision_end'],    icon: '■'},
+  {name: '其他',     types: ['media_convert', 'task_start', 'task_done',
+                             'memory_warm', 'search_done', 'aside'],
+                      icon: '·'},
+];
+
+function laneOf(type) {
+  for (let i = 0; i < FLOW_LANES.length; i++) {
+    if (FLOW_LANES[i].types.includes(type)) return i;
+  }
+  return FLOW_LANES.length - 1;   // 未知 → 其他
+}
+
+function renderSwim(evs) {
+  // 六行泳道，但每列（时间槽）只能有一个方块：
+  // 所有事件按时间排成一维，每个事件占一个列位，方块落在它类型所在的行，
+  // 其余行该列留空 —— 时间从左到右严格递增，先后一目了然。
+  const N = evs.length;
+  // 方块宽自适应：事件多则窄，少则粗；整条流水线贴满可视宽度
+  const W = Math.max(8, Math.min(52, Math.floor(1100 / N)));
+  const M = 1;   // 列间 1px 缝隙
+  const rows = FLOW_LANES.map(() => Array(N).fill(-1));
+  evs.forEach((e, i) => rows[laneOf(e.type)][i] = i);
+  let h = '';
+  for (let li = 0; li < FLOW_LANES.length; li++) {
+    const lane = FLOW_LANES[li];
+    h += '<div class="lane">' +
+         '<div class="lane-head">' +
+         '<span class="lane-icon">' + lane.icon + '</span>' +
+         '<span class="lane-name">' + lane.name + '</span>' +
+         '<span class="lane-count">' + rows[li].filter(x => x >= 0).length +
+         '</span></div>' +
+         '<div class="lane-body" style="min-width:' + (N * (W + M)) + 'px">' +
+         rows[li].map((idx, col) => {
+           if (idx < 0) return '<div class="lane-gap" style="width:' + W +
+                               'px;margin-right:' + M + 'px"></div>';
+           return flowDot(evs[idx], idx, W, M);
+         }).join('') +
+         '</div></div>';
+  }
+  // 时间轴刻度（底部一行）：每 5 个事件标一个时间
+  h += '<div class="lane lane-ts">' +
+       '<div class="lane-head"><span class="lane-icon">⏱</span>' +
+       '<span class="lane-name">时间</span></div>' +
+       '<div class="lane-body" style="min-width:' + (N * (W + M)) + 'px">' +
+       evs.map((e, i) => {
+         if (i % 5 !== 0) return '<div class="lane-gap" style="width:' + W +
+                                'px;margin-right:' + M + 'px"></div>';
+         return '<div class="lane-ts-label" style="width:' + W + 'px;' +
+                'margin-right:' + M + 'px">' +
+                new Date(e.ts * 1000).toLocaleTimeString([], {
+                  hour: '2-digit', minute: '2-digit', second: '2-digit'}) +
+                '</div>';
+       }).join('') +
+       '</div></div>';
+  return h;
+}
+
+function flowDot(e, i, w, m) {
+  const cls = 'ev-' + (e.type || 'unknown');
+  const active = (i === FLOW_SEL) ? ' active' : '';
+  const title = flowBrief(e);
+  return '<div class="flow-dot ' + cls + active + '" ' +
+         'style="width:' + w + 'px;margin-right:' + m + 'px"' +
+         'title="' + escAttr(new Date(e.ts * 1000).toLocaleTimeString() +
+         ' · ' + e.session + ' · ' + title) + '" ' +
+         'onclick="selectFlow(' + i + ')" data-i="' + i + '"></div>';
+}
+
+function selectFlow(i) {
+  FLOW_SEL = i;
+  document.querySelectorAll('#live-flow .flow-dot').forEach(
+    (el) => el.classList.toggle('active', Number(el.dataset.i) === i));
+  if (i >= 0 && i < FLOW_EVENTS.length) {
+    renderEventDetail(FLOW_EVENTS[i]);
+  }
+}
+
+function flowBrief(e) {
+  switch (e.type) {
+    case 'decision_start':
+      return (e.trigger || '') + (e.new_messages ? ' · 新消息 ' + e.new_messages : '');
+    case 'prompt':
+      return 'round=' + e.round;
+    case 'llm_output':
+      return (e.output || '').replace(/\s+/g, ' ').slice(0, 60);
+    case 'route':
+      return (e.blocks || []).join('+') + (e.deliveries ? ' · ' + e.deliveries.length + ' 投递' : '');
+    case 'media_convert':
+      return (e.ok ? '完成' : '失败') + ' ' + (e.total || 0) + ' 条';
+    case 'task_start': case 'task_done':
+      return (e.desc || '') + (e.ok === false ? ' · 失败' : '');
+    default:
+      return '';
+  }
+}
+
+// ------------------------------------------------------------- 直译 + 原文
+function renderEventDetail(e) {
+  const tlEl = document.getElementById('live-detail-tl');
+  const rawEl = document.getElementById('live-detail-raw');
+  const title = document.getElementById('live-detail-title');
+  // 保存滚动位置（刷新重建时恢复，避免闪回顶部）
+  const tlScroll = tlEl.scrollTop, rawScroll = rawEl.scrollTop;
+  const sameEvent = (e && title.dataset.key === e.ts + ':' + e.type + ':' +
+                     (e.session || '') + ':' + (e.round ?? ''));
+  if (!e) {
+    tlEl.innerHTML = '<div class="empty">无事件</div>';
+    rawEl.innerHTML = '';
+    title.textContent = '';
+    return;
+  }
+  title.textContent = e.type + ' @ ' +
+    (e.session || '') + ' · ' + new Date(e.ts * 1000).toLocaleTimeString();
+  title.dataset.key = e.ts + ':' + e.type + ':' + (e.session || '') + ':' +
+                       (e.round ?? '');
+  tlEl.innerHTML = translateEvent(e);
+  rawEl.innerHTML = renderRaw(e);
+  // 同一事件刷新：恢复滚动位置；不同事件：重置到顶部
+  if (sameEvent) {
+    tlEl.scrollTop = tlScroll; rawEl.scrollTop = rawScroll;
+  }
+}
+
+// 直译：把事件翻译成"调用 XX-内容-类型"式的人话
+function translateEvent(e) {
+  const L = [];
+  const sess = e.session ? '<span class="tl-sess">' + esc(e.session) + '</span>' : '';
+  const ts = new Date(e.ts * 1000).toLocaleTimeString();
+  L.push('<div class="tl-line"><span class="tl-kw">' + esc(e.type) +
+         '</span> <span class="dim">' + ts + '</span> ' + sess + '</div>');
+  switch (e.type) {
+    case 'decision_start': {
+      L.push('<div class="tl-line">开始决策，触发：<span class="tl-val">' +
+             esc(e.trigger || '新消息') + '</span>，新消息 <span class="tl-num">' +
+             (e.new_messages ?? 0) + '</span> 条</div>');
+      break;
+    }
+    case 'prompt': {
+      L.push('<div class="tl-line">构建 Prompt，第 <span class="tl-num">' +
+             (e.round ?? 0) + '</span> 轮' + (e.user ? '（含新消息/历史上下文）' : '') +
+             '</div>');
+      break;
+    }
+    case 'llm_output': {
+      L.push('<div class="tl-line">模型输出<span class="dim">（第 ' + (e.round ?? 0) +
+             ' 轮）</span></div>');
+      break;
+    }
+    case 'route': {
+      const blocks = (e.blocks || []).map(b =>
+        '<span class="tl-tool">' + esc(b) + '</span>').join(' ');
+      L.push('<div class="tl-line">路由执行：' + blocks + '</div>');
+      for (const d of (e.deliveries || [])) {
+        L.push('<div class="tl-line">回复会话 <span class="tl-sess">' + esc(d.session) +
+               '</span> → ' + (d.ok ? '<span class="tl-val">成功</span>'
+                                     : '<span class="tl-val" style="background:#ffad9b">失败</span>') +
+               '</div>');
+      }
+      break;
+    }
+    case 'media_convert':
+      L.push('<div class="tl-line">媒体转换 <span class="tl-num">' + (e.total || 0) +
+             '</span> 条，' + (e.ok ? '全部完成' : '部分失败') + '</div>');
+      break;
+    case 'task_start':
+      L.push('<div class="tl-line">委派任务：<span class="tl-val">' + esc(e.desc || '') +
+             '</span> <span class="dim">(' + esc(e.task_id || '') + ')</span></div>');
+      break;
+    case 'task_done':
+      L.push('<div class="tl-line">任务完成：<span class="tl-val">' + esc(e.desc || '') +
+             '</span> ' + (e.ok === false ? '（失败）' : '（成功）') + '</div>');
+      break;
+    default:
+      L.push('<div class="tl-line">' + esc(JSON.stringify(e)) + '</div>');
+  }
+  return L.join('');
+}
+
+// 原文 + 色块标注（session/工具/引用/属性）
+function renderRaw(e) {
+  if (e.type === 'llm_output') {
+    let h = '';
+    if (e.thinking) {
+      h += '<details class="think-box" open><summary>🧠 思考过程 (' +
+           e.thinking.length + ' 字符)</summary>' +
+           '<div class="think-body">' + esc(e.thinking) + '</div></details>';
+    }
+    h += '<pre class="raw-pre">' + hlXml(e.output || '') + '</pre>';
+    return h;
+  }
+  if (e.type === 'prompt') {
+    let h = '';
+    if (e.thinking) {
+      h += '<details class="think-box" open><summary>🧠 思考过程</summary>' +
+           '<div class="think-body">' + esc(e.thinking) + '</div></details>';
+    }
+    h += '<details class="think-box"><summary>system</summary>' +
+         '<div class="think-body" style="white-space:pre-wrap">' + esc(e.system || '') +
+         '</div></details>' +
+         '<details class="think-box" open><summary>user</summary>' +
+         '<div class="think-body" style="white-space:pre-wrap">' + esc(e.user || '') +
+         '</div></details>';
+    return h;
+  }
+  return '<pre class="raw-pre">' +
+    esc(JSON.stringify(e, null, 2).replace(/\\n/g, '\n')) + '</pre>';
+}
+
+// XML 高亮：色块标 session / quote / tool / 属性名
+function hlXml(s) {
+  return esc(s)
+    .replace(/(session="[^"]*")/g, '<span class="hl-session">$1</span>')
+    .replace(/(ref="[^"]*")/g, '<span class="hl-attr">$1</span>')
+    .replace(/(<quote[^>]*>)/g, '<span class="hl-quote">$1</span>')
+    .replace(/(<\/quote>)/g, '<span class="hl-quote">$1</span>')
+    .replace(/(<reply[^>]*>|<\/reply>)/g, '<span class="hl-tool">$1</span>')
+    .replace(/(<task[^>]*>|<\/task>)/g, '<span class="hl-ctrl">$1</span>')
+    .replace(/(<text>|<\/text>)/g, '<span class="hl-attr">$1</span>')
+    .replace(/(<file[^>]*>)/g, '<span class="hl-ctrl">$1</span>')
+    .replace(/(<tool[^>]*>)/g, '<span class="hl-tool">$1</span>');
+}
+
+// 队列条目点击：显示该条目信息（payload 展开）
+function selectQueueEntry(order) {
+  api('/api/status').then(st => {
+    const q = (st && st.queue) || [];
+    const e = q.find(x => x.order === order);
+    if (!e) return;
+    const el = document.getElementById('live-current');
+    let h = '<div class="q-item exec">' +
+            '<span class="flow-chip ' + (e.kind === 'action' ? 'ev-route' : 'ev-unknown') + '">' +
+            (e.kind === 'action' ? '行动' : '通知') + '</span>' +
+            '<span class="flow-sess">' + esc(e.session) + '</span>' +
+            '<span class="dim">' + new Date(e.ts * 1000).toLocaleTimeString() + '</span></div>';
+    if (e.payload) {
+      h += '<details open><summary class="dim" style="font-size:12px;margin:6px 0">' +
+           '载荷</summary><pre class="raw-pre">' + esc(e.payload) + '</pre></details>';
+    }
+    el.innerHTML = h;
+  }).catch(() => {});
+}
+
+// ============================================================= 文件浏览器
+let FILES_DIR = 'workspace';
+let FILES_STACK = [];
+
+function loadFilesBrowser(dir) {
+  FILES_DIR = dir || FILES_DIR || '';
+  const pathEl = document.getElementById('files-path');
+  pathEl.textContent = FILES_DIR ? '/ ' + FILES_DIR : '/ (根)';
+  api('/api/workspace?dir=' + encodeURIComponent(FILES_DIR)).then(j => {
+    const listEl = document.getElementById('files-list');
+    if (!j.items || !j.items.length) {
+      listEl.innerHTML = '<div class="empty">空目录</div>';
+      return;
+    }
+    let h = '';
+    if (FILES_DIR) {
+      h += '<div class="q-item" onclick="filesUp()">📂 <span class="flow-sess">..</span>' +
+           '<span class="dim">上级目录</span></div>';
+    }
+    for (const it of j.items) {
+      const full = FILES_DIR ? FILES_DIR + '/' + it.name : it.name;
+      if (it.is_dir) {
+        h += '<div class="q-item" data-path="' + escAttr(full) + '" ' +
+             'onclick="filesOpen(this.dataset.path)">' +
+             '📁 <span class="flow-sess">' + esc(it.name) + '</span></div>';
+      } else {
+        const size = it.size < 1024 ? it.size + ' B'
+                   : it.size < 1048576 ? (it.size / 1024).toFixed(1) + ' KB'
+                   : (it.size / 1048576).toFixed(1) + ' MB';
+        h += '<div class="q-item" data-path="' + escAttr(full) + '" ' +
+             'onclick="filesRead(this.dataset.path)">' +
+             '📄 <span class="flow-sess">' + esc(it.name) + '</span>' +
+             '<span class="dim" style="margin-left:auto">' + size + '</span></div>';
+      }
+    }
+    listEl.innerHTML = h;
+  }).catch(e => {
+    document.getElementById('files-list').innerHTML =
+      '<div class="empty">' + esc(e.message) + '</div>';
+  });
+}
+
+function filesOpen(dir) { FILES_DIR = dir; loadFilesBrowser(dir); }
+function filesUp() {
+  const idx = FILES_DIR.lastIndexOf('/');
+  FILES_DIR = idx > 0 ? FILES_DIR.slice(0, idx) : '';
+  loadFilesBrowser(FILES_DIR);
+}
+function filesRead(path) {
+  api('/api/workspace_file?path=' + encodeURIComponent(path)).then(j => {
+    const el = document.getElementById('files-content');
+    // 二进制/超大文件可能读失败，先试文本
+    let body = j.content;
+    // 简单检测：太长截断展示
+    const tooLong = body.length > 500000;
+    if (tooLong) body = body.slice(0, 500000) + '\n…（截断，仅显示前 500KB）';
+    el.innerHTML = '<div class="dim" style="margin-bottom:8px">' + esc(path) +
+                   ' · ' + new Date(j.mtime * 1000).toLocaleString() + '</div>' +
+                   '<pre class="raw-pre">' + esc(body) + '</pre>';
+  }).catch(e => {
+    document.getElementById('files-content').innerHTML =
+      '<div class="empty">' + esc(e.message) + '</div>';
+  });
+}
+
+function escAttr(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+                        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// 实况页每 3 秒自动刷新（仅实况标签页激活时）
+// 实况数据始终后台刷新（不再"切走就冻结、切回看旧数据"）
+setInterval(() => { loadLive(); }, 3000);
+
+// ============================================================ 表情包页
+let EMI_PAGE=1, EMI_PP=30, EMI_HAS_MORE=false, EMI_LOADED=false;
+
+async function emojiSearch(page) {
+  EMI_PAGE = page || 1;
+  const q = document.getElementById('emoji-q').value.trim();
+  const to = document.getElementById('emoji-to').checked;
+  let url = '/api/emojis/list?page='+EMI_PAGE+'&per_page='+EMI_PP;
+  if (q) url += '&q=' + encodeURIComponent(q);
+  if (to) url += '&text_only=1';
+
+  try {
+    const j = await api(url);
+    EMI_HAS_MORE = j.has_more;
+    document.getElementById('emoji-info').textContent =
+      '第 '+j.page+' 页'+(j.has_more?' · 还有更多':'');
+    renderEmojiList(j.items);
+    renderEmojiPager();
+  } catch(e) { 
+    document.getElementById('emoji-info').textContent = '加载失败: '+e.message;
+  }
+}
+
+// 首次打开时加载总数
+setTimeout(async () => {
+  try {
+    const j = await api('/api/emojis/stats');
+    document.getElementById('emoji-total').textContent = '共 '+j.total+' 个';
+  } catch(e) {}
+}, 200);
+
+function renderEmojiList(items) {
+  let h = '';
+  for (const it of items) {
+    const kw = (it.keywords||[]).slice(0,4).join(' · ');
+    const txt = it.text ? ' <b style="color:var(--coral)">['+esc(it.text)+']</b>' : '';
+    const real = it.is_real ? ' <span style="color:#fff;background:var(--coral);font-size:10px;padding:1px 5px;border-radius:3px;margin-right:4px">真人</span>' : '';
+    h += '<div class="item-row" onclick="emojiSelect('+it.seq+')" data-seq="'+it.seq+'">'+
+         '<span style="font-weight:700;font-size:13px;min-width:56px">'+it.seq+'</span>'+
+         '<span>'+real+esc((it.description||'').slice(0,50))+txt+'</span>'+
+         '<span class="item-meta">'+kw+'</span></div>';
+  }
+  document.getElementById('emoji-list').innerHTML = h || '<div class="empty">无结果</div>';
+}
+
+function renderEmojiPager() {
+  let h = '';
+  if (EMI_PAGE > 1) {
+    h += '<button class="subtab-btn" onclick="emojiSearch(1)">«</button>';
+    h += '<button class="subtab-btn" onclick="emojiSearch('+(EMI_PAGE-1)+')">‹</button>';
+  }
+  const s = Math.max(1, EMI_PAGE-2);
+  for (let i=s; i<EMI_PAGE; i++)
+    h += '<button class="subtab-btn" onclick="emojiSearch('+i+')">'+i+'</button>';
+  h += '<button class="subtab-btn active">'+EMI_PAGE+'</button>';
+  if (EMI_HAS_MORE) {
+    h += '<button class="subtab-btn" onclick="emojiSearch('+(EMI_PAGE+1)+')">'+(EMI_PAGE+1)+'</button>';
+    if (EMI_PAGE<3) h += '<button class="subtab-btn" onclick="emojiSearch('+(EMI_PAGE+2)+')">'+(EMI_PAGE+2)+'</button>';
+    h += '<button class="subtab-btn" onclick="emojiSearch('+(EMI_PAGE+1)+')">›</button>';
+  }
+  document.getElementById('emoji-pager').innerHTML = h;
+}
+
+function emojiSelect(seq) {
+  document.querySelectorAll('#emoji-list .item-row').forEach(el =>
+    el.classList.toggle('active', +el.dataset.seq === seq));
+  const pv = document.getElementById('emoji-preview');
+  pv.innerHTML = '<div style="padding:20px;text-align:center">'+
+    '<img src="/api/emojis/image/'+seq+'" style="max-width:100%;max-height:60vh;'+
+    'border-radius:var(--r-md)" onerror="this.parentElement.innerHTML=\'<div class=empty>图片不可用</div>\'">'+
+    '</div>';
+}
+
+// 切换到表情包页时自动加载
+const origShowTab = showTab;
+showTab = function(name) {
+  origShowTab(name);
+  if (name === 'emojis' && !EMI_LOADED) {
+    EMI_LOADED = true;
+    setTimeout(() => emojiSearch(1), 100);
+  }
+};
+
+showTab('console');
+</script>
+</body>
+</html>

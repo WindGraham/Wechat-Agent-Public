@@ -1,0 +1,41 @@
+# 运行时数据（不进 git）
+workspace/
+data/
+logs/
+# 临时清理区（废弃/冗余文件）
+trash/
+# 大型二进制工具（运行时下载/拷贝）
+tools/platform-tools/
+__pycache__/
+*.pyc
+# 依赖包缓存 / 大数据资产 / 备份 / 第三方 vendored 前端（不进 git）
+.venv_pkgs/
+assets/emojis/
+nas-backup/
+noVNC/
+vnc_hash.txt
+tools/clipboard/r8.jar
+# 剪贴板读取器构建产物（build.sh 重新生成）
+tools/clipboard/r8.jar
+tools/clipboard/out/
+tools/clipboard/dex/classes.dex
+
+# 个人信息 / 敏感数据（绝不进 git）
+示例群D_花名册_500成员.zip
+*.zip
+*.xlsx
+*.xls
+chatlogs/
+workspace/chatlogs/
+
+# 参考实现克隆（harness 调研用，311MB，绝不入库）
+agentscope/
+langgraph/
+
+# 手工备份文件（*.bak-20261020 / *.bak-nas / prompts.bak_v2_*）
+*.bak-*
+*.bak-nas
+config/prompts.bak_v2_*/
+
+# 一次性排查产物
+tmp_screen/

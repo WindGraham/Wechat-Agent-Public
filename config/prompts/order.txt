@@ -1,0 +1,12 @@
+# WechatWatch prompt 块装配清单：watch 版（值守汇报协议）
+# system: 静态块（人设由人格卡渲染，见 personas/，陈曦人格不变）
+system/persona.md
+system/output_protocol.md
+system/tools.md
+system/tools/memory.md
+# user: 动态块（{占位符} 由 watch 装配层填充，命名与原库一致）
+user/session_info.md
+user/history.md
+user/new_messages.md
+user/known_sessions.md
+user/current_time.md

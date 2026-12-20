@@ -1,0 +1,50 @@
+# Wechat-Agent 网关 systemd 服务（可选，推荐生产用）
+#
+# 用途：让网关常驻（开机自启 + 崩溃自动拉起）。agent 仍由网关网页控制台管理。
+#
+# 推荐用 ./install.sh 一键安装（自动生成本文件并 enable）：
+#   ./install.sh              安装为 user 服务（+ linger，无需 sudo）
+#   ./install.sh --system     安装为系统服务（需 sudo）
+#   ./install.sh status       查看状态
+#   ./install.sh uninstall    卸载
+#
+# 手动安装步骤（等价 install.sh --system）：
+#   1. 把本文件放到 /etc/systemd/system/wechat-agent-gateway.service
+#   2. 按需修改下面的 User / WorkingDirectory / ExecStart 路径
+#   3. systemctl daemon-reload
+#   4. systemctl enable --now wechat-agent-gateway
+#
+# 常用命令：
+#   systemctl status wechat-agent-gateway   # 看状态
+#   journalctl -u wechat-agent-gateway -f   # 看日志
+#   重启网关：systemctl restart wechat-agent-gateway
+#   （agent 的重启在网关网页"控制台"页操作，不影响网关本身）
+
+[Unit]
+Description=Wechat-Agent Gateway (control plane, keep-alive)
+After=network.target
+
+[Service]
+Type=simple
+# 换成实际运行用户
+User=AsusGraham
+# 换成仓库实际路径
+WorkingDirectory=/media/data_old/Wechat-Agent
+# venv 在项目目录内（exFAT 盘不支持符号链接，--copies 创建）
+ExecStart=/media/data_old/Wechat-Agent/.venv/bin/python -m src.gateway
+Restart=always
+RestartSec=3
+# 只杀网关主进程，不连带 agent 子进程（agent 由网关控制台管理，独立存活）
+KillMode=process
+# 可选：网关鉴权 token（设置后网页需 Authorization）
+# Environment=WECHAT_AGENT_GATEWAY_TOKEN=your_token_here
+# CV/BLAS 线程上限（默认 6 核，网关与 agent 子进程都继承；
+# agent 入口 main.py 里还有一层保险）
+Environment=OMP_NUM_THREADS=6
+Environment=OPENBLAS_NUM_THREADS=6
+Environment=MKL_NUM_THREADS=6
+Environment=NUMEXPR_NUM_THREADS=6
+Environment=VECLIB_MAXIMUM_THREADS=6
+
+[Install]
+WantedBy=multi-user.target

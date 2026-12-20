@@ -1,0 +1,23 @@
+{
+  "max_concurrent_decisions": 1,
+  "interaction_mode": "dbchain",
+  "decision_provider": "deepseek",
+  "decision_model": "deepseek-chat",
+  "extract_provider": "deepseek",
+  "extract_model": "deepseek-chat",
+  "dbchain_wx_key": "YOUR_WECHAT_DB_KEY",
+  "dbchain_account_dir": "YOUR_ACCOUNT_MD5_DIR",
+  "dbchain_ignore_official": true,
+  "dbchain_poll_thread": true,
+  "prompt_cache_friendly": true,
+  "history_buffer": 50,
+  "memory_isolation_strict": true,
+  "silent_mode": false,
+  "paused": true,
+  "reply_skip_backlog_on_start": true,
+  "mention_only_sessions": [
+    "示例群A",
+    "示例群B"
+  ],
+  "dbchain_user_id": 10
+}
